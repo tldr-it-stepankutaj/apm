@@ -61,6 +61,15 @@ Search for Atom packages/themes on the atom.io registry.\
           return callback(error);
         } else if (response.statusCode === 200) {
           let packages = body.filter(pack => (pack.releases != null ? pack.releases.latest : undefined) != null);
+          // The static registry cannot search or filter on the server: it returns every package,
+          // so match the query and the package/theme filter here (a no-op for a searching server).
+          const needle = String(query).toLowerCase();
+          packages = packages.filter(pack => {
+            const meta = pack.metadata != null ? pack.metadata : {};
+            if (qs.filter && ((qs.filter === 'theme') !== !!meta.theme)) { return false; }
+            const haystack = `${pack.name} ${meta.description || ''} ${(meta.keywords || []).join(' ')}`.toLowerCase();
+            return haystack.includes(needle);
+          });
           packages = packages.map(({readme, metadata, downloads, stargazers_count}) => _.extend({}, metadata, {readme, downloads, stargazers_count}));
           packages = packages.filter(({name, version}) => !isDeprecatedPackage(name, version));
           return callback(null, packages);
