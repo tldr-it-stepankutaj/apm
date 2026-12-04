@@ -1,0 +1,48 @@
+name: registry-image
+
+# Obraz API registru (script/registry-server.js) -> ghcr.io/<owner>/atomium-registry
+# Cluster běží na Graviton (arm64), proto se staví i linux/arm64.
+on:
+  push:
+    branches: [main]
+    tags: ['registry-v*']
+    paths:
+      - script/registry-server.js
+      - Dockerfile.registry
+      - .github/workflows/registry-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/atomium-registry
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short
+            type=match,pattern=registry-v(.*),group=1
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.registry
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
