@@ -1,0 +1,44 @@
+{
+  "releases": {
+    "latest": "1.2.0"
+  },
+  "name": "test-module-with-dependencies",
+  "versions": {
+    "1.2.0": {
+      "engines": {
+        "atom": ">=1.0"
+      },
+      "dist": {
+        "tarball": "http://localhost:3000/tarball/no-1.2.0.tgz"
+      },
+      "version": "1.2.0",
+      "name": "test-module-with-dependencies"
+    },
+    "1.1.0": {
+      "engines": {
+        "atom": ">=1.0"
+      },
+      "dist": {
+        "tarball": "http://localhost:3000/tarball/test-module-with-dependencies-1.1.0.tgz"
+      },
+      "version": "1.1.0",
+      "name": "test-module-with-dependencies",
+      "dependencies": {
+        "test-module": "^1.1.0"
+      }
+    },
+    "1.0.0": {
+      "engines": {
+        "atom": ">=1.0"
+      },
+      "dist": {
+        "tarball": "http://localhost:3000/tarball/no-1.0.0.tgz"
+      },
+      "version": "1.0.0",
+      "name": "test-module-with-dependencies"
+    }
+  },
+  "dist-tags": {
+    "latest": "1.2.0"
+  }
+}

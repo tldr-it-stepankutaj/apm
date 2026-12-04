@@ -1,0 +1,65 @@
+{
+  "name": "atom-package-manager",
+  "description": "Atom package manager",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atom/apm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/atom/apm/issues"
+  },
+  "main": "./lib/apm.js",
+  "bin": {
+    "apm": "bin/apm"
+  },
+  "scripts": {
+    "build": "node script/build.js",
+    "typecheck": "tsc --noEmit",
+    "registry": "node script/registry-server.js",
+    "prepare": "node script/build.js --no-spec",
+    "postinstall": "node script/postinstall.js",
+    "test": "npm run typecheck && node script/build.js && jasmine-focused --captureExceptions spec"
+  },
+  "dependencies": {
+    "@atom/plist": "0.4.4",
+    "asar-require": "0.3.0",
+    "async": "^3.2.0",
+    "colors": "~1.4.0",
+    "first-mate": "^7.4.3",
+    "fs-plus": "3.x",
+    "git-utils": "file:../atomium-libs/dist/git-utils-1.0.0.tgz",
+    "glob": "^15.0.0",
+    "hosted-git-info": "^10.1.1",
+    "ini": "^7.0.0",
+    "keytar": "^7.9.0",
+    "mv": "2.1.1",
+    "ncp": "~2.0.0",
+    "npm": "^12.2.3",
+    "oniguruma": "file:../atomium-libs/dist/oniguruma-1.0.0.tgz",
+    "open": "^11.0.4",
+    "read": "^6.0.0",
+    "request": "^2.88.2",
+    "season": "^6.0.2",
+    "semver": "^7.3.4",
+    "tar": "^8.1.2",
+    "temp": "^0.9.4",
+    "underscore-plus": "1.x",
+    "wordwrap": "1.0.0",
+    "wrench": "~1.5.1",
+    "yargs": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "jasmine-focused": ">=1.0.7 <2.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "oniguruma": "$oniguruma",
+    "git-utils": "$git-utils",
+    "keytar": "$keytar"
+  }
+}
