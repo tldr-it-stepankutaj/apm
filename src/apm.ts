@@ -113,12 +113,13 @@ module.exports = {
     return process.env.ATOMIUM_ELECTRON_URL != null ? process.env.ATOMIUM_ELECTRON_URL : 'https://electronjs.org/headers';
   },
 
-  // Package registry API: <base>/api (https://atomium.app/api). Layout: <url>/packages/<name>, <url>/packages/search,
+  // Package registry API: https://api.<base host>/api (https://api.atomium.app/api). Layout: <url>/packages/<name>, <url>/packages/search,
   // <url>/packages/featured, <url>/themes/featured. It is script/registry-server.js running in Kubernetes, fed by the index
   // that atomium-packages/script/build-registry.js publishes; package tarballs are GitHub Release assets.
   // Override with ATOMIUM_API_URL (e.g. the static copy on GitHub Pages).
   getRegistryUrl() {
-    return `${this.getBaseUrl()}/api`;
+    // https://atomium.app -> https://api.atomium.app/api (Kubernetes, host api.<base host>)
+    return `${this.getBaseUrl().replace('://', '://api.')}/api`;
   },
 
   getAtomiumPackagesUrl() {

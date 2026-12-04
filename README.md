@@ -35,7 +35,7 @@ transpiled with esbuild. Native modules are built against Electron by `apm insta
 ## Configuration
 
   * `ATOMIUM_HOME` - data directory (default `~/.atomium`)
-  * `ATOMIUM_BASE_URL` - public base URL (default `https://atomium.app`); the registry is `<base>/api`
+  * `ATOMIUM_BASE_URL` - public base URL (default `https://atomium.app`); the registry is `https://api.<base host>/api` (`https://api.atomium.app/api`)
   * `ATOMIUM_API_URL`, `ATOMIUM_PACKAGES_URL`, `ATOMIUM_ELECTRON_URL`, `ATOMIUM_ARCH` - override individual values
 
 ## Using
