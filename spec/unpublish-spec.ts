@@ -38,8 +38,8 @@ describe('apm unpublish', function() {
 
     let live = false;
     server.listen(3000, '127.0.0.1', function() {
-      process.env.ATOM_HOME = temp.mkdirSync('apm-home-dir-');
-      process.env.ATOM_API_URL = "http://localhost:3000";
+      process.env.ATOMIUM_HOME = temp.mkdirSync('apm-home-dir-');
+      process.env.ATOMIUM_API_URL = "http://localhost:3000";
       return live = true;
     });
     return waitsFor(() => live);

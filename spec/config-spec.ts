@@ -11,15 +11,15 @@ const temp = require('temp');
 const apm = require('../lib/apm-cli');
 
 describe("apm config", function() {
-  let [atomHome, userConfigPath] = Array.from([]);
+  let [atomiumHome, userConfigPath] = Array.from([]);
 
   beforeEach(function() {
     spyOnToken();
     silenceOutput();
 
-    atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
-    userConfigPath = path.join(atomHome, '.apmrc');
+    atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
+    userConfigPath = path.join(atomiumHome, '.apmrc');
 
     // Make sure the cache used is the one for the test env
     return delete process.env.npm_config_cache;
@@ -31,7 +31,7 @@ describe("apm config", function() {
 
     waitsFor('waiting for config get to complete', 600000, () => callback.callCount === 1);
 
-    return runs(() => expect(process.stdout.write.argsForCall[0][0].trim()).toBe(path.join(process.env.ATOM_HOME, '.apm')));
+    return runs(() => expect(process.stdout.write.argsForCall[0][0].trim()).toBe(path.join(process.env.ATOMIUM_HOME, '.apm')));
   }));
 
   return describe("apm config set", () => it("sets the value in the user config", function() {

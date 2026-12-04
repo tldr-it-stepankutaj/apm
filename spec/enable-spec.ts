@@ -18,10 +18,10 @@ describe('apm enable', function() {
   });
 
   it('enables a disabled package', function() {
-    const atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    const atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
     const callback = jasmine.createSpy('callback');
-    const configFilePath = path.join(atomHome, 'config.cson');
+    const configFilePath = path.join(atomiumHome, 'config.cson');
 
     CSON.writeFileSync(configFilePath, { '*': {
       core: {
@@ -56,10 +56,10 @@ describe('apm enable', function() {
 });
 
   it('does nothing if a package is already enabled', function() {
-    const atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    const atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
     const callback = jasmine.createSpy('callback');
-    const configFilePath = path.join(atomHome, 'config.cson');
+    const configFilePath = path.join(atomiumHome, 'config.cson');
 
     CSON.writeFileSync(configFilePath, { '*': {
       core: {
@@ -91,8 +91,8 @@ describe('apm enable', function() {
 });
 
   it('produces an error if config.cson doesn\'t exist', function() {
-    const atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    const atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
     const callback = jasmine.createSpy('callback');
 
     runs(() => apm.run(['enable', 'vim-mode'], callback));
@@ -106,8 +106,8 @@ describe('apm enable', function() {
   });
 
   return it('complains if user supplies no packages', function() {
-    const atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    const atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
     const callback = jasmine.createSpy('callback');
 
     runs(() => apm.run(['enable'], callback));

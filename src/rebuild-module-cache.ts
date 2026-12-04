@@ -23,7 +23,7 @@ module.exports =
 
     constructor() {
       super();
-      this.atomPackagesDirectory = path.join(config.getAtomDirectory(), 'packages');
+      this.atomiumPackagesDirectory = path.join(config.getAtomiumDirectory(), 'packages');
     }
 
     parseOptions(argv) {
@@ -33,10 +33,10 @@ module.exports =
 Usage: apm rebuild-module-cache
 
 Rebuild the module cache for all the packages installed to
-~/.atom/packages
+~/.atomium/packages
 
 You can see the state of the module cache for a package by looking
-at the _atomModuleCache property in the package's package.json file.
+at the _atomiumModuleCache property in the package's package.json file.
 
 This command skips all linked packages.\
 `
@@ -69,8 +69,8 @@ This command skips all linked packages.\
       const {callback} = options;
 
       const commands = [];
-      fs.list(this.atomPackagesDirectory).forEach(packageName => {
-        const packageDirectory = path.join(this.atomPackagesDirectory, packageName);
+      fs.list(this.atomiumPackagesDirectory).forEach(packageName => {
+        const packageDirectory = path.join(this.atomiumPackagesDirectory, packageName);
         if (fs.isSymbolicLinkSync(packageDirectory)) { return; }
         if (!fs.isFileSync(path.join(packageDirectory, 'package.json'))) { return; }
 

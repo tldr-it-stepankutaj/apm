@@ -16,23 +16,23 @@ const apm = require('../lib/apm-cli');
 const Install = require('../lib/install');
 
 describe('apm install', function() {
-  let [atomHome, resourcePath] = Array.from([]);
+  let [atomiumHome, resourcePath] = Array.from([]);
 
   beforeEach(function() {
     spyOnToken();
     silenceOutput();
 
-    atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
 
     // Make sure the cache used is the one for the test env
     delete process.env.npm_config_cache;
 
-    resourcePath = temp.mkdirSync('atom-resource-path-');
-    return process.env.ATOM_RESOURCE_PATH = resourcePath;
+    resourcePath = temp.mkdirSync('atomium-resource-path-');
+    return process.env.ATOMIUM_RESOURCE_PATH = resourcePath;
   });
 
-  return describe("when installing an atom package", function() {
+  return describe("when installing an atomium package", function() {
     let server = null;
 
     beforeEach(function() {
@@ -54,7 +54,7 @@ describe('apm install', function() {
       app.get('/tarball/test-module-with-symlink-5.0.0.tgz', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'test-module-with-symlink-5.0.0.tgz')));
       app.get('/tarball/test-module-with-bin-2.0.0.tgz', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'test-module-with-bin-2.0.0.tgz')));
       app.get('/packages/multi-module', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'install-multi-version.json')));
-      app.get('/packages/atom-2048', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'atom-2048.json')));
+      app.get('/packages/atomium-2048', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'atomium-2048.json')));
       app.get('/packages/native-package', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'native-package.json')));
       app.get('/tarball/native-package-1.0.0.tgz', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'native-package-1.0.0.tar.gz')));
 
@@ -62,11 +62,11 @@ describe('apm install', function() {
 
       let live = false;
       server.listen(3000, '127.0.0.1', function() {
-        atomHome = temp.mkdirSync('apm-home-dir-');
-        process.env.ATOM_HOME = atomHome;
-        process.env.ATOM_ELECTRON_URL = "http://localhost:3000/node";
-        process.env.ATOM_PACKAGES_URL = "http://localhost:3000/packages";
-        process.env.ATOM_ELECTRON_VERSION = 'v10.20.1';
+        atomiumHome = temp.mkdirSync('apm-home-dir-');
+        process.env.ATOMIUM_HOME = atomiumHome;
+        process.env.ATOMIUM_ELECTRON_URL = "http://localhost:3000/node";
+        process.env.ATOMIUM_PACKAGES_URL = "http://localhost:3000/packages";
+        process.env.ATOMIUM_ELECTRON_VERSION = 'v10.20.1';
         process.env.npm_config_registry = 'http://localhost:3000/';
         return live = true;
       });
@@ -93,7 +93,7 @@ describe('apm install', function() {
 
     describe('when a package name is specified', function() {
       it('installs the package', function() {
-        const testModuleDirectory = path.join(atomHome, 'packages', 'test-module');
+        const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module');
         fs.makeTreeSync(testModuleDirectory);
         const existingTestModuleFile = path.join(testModuleDirectory, 'will-be-deleted.js');
         fs.writeFileSync(existingTestModuleFile, '');
@@ -115,7 +115,7 @@ describe('apm install', function() {
       return describe('when multiple releases are available', function() {
         it('installs the latest compatible version', function() {
           CSON.writeFileSync(path.join(resourcePath, 'package.json'), {version: '1.5.0'});
-          const packageDirectory = path.join(atomHome, 'packages', 'test-module');
+          const packageDirectory = path.join(atomiumHome, 'packages', 'test-module');
 
           const callback = jasmine.createSpy('callback');
           apm.run(['install', 'multi-module'], callback);
@@ -130,7 +130,7 @@ describe('apm install', function() {
 
         it("ignores the commit SHA suffix in the version", function() {
           CSON.writeFileSync(path.join(resourcePath, 'package.json'), {version: '1.5.0-deadbeef'});
-          const packageDirectory = path.join(atomHome, 'packages', 'test-module');
+          const packageDirectory = path.join(atomiumHome, 'packages', 'test-module');
 
           const callback = jasmine.createSpy('callback');
           apm.run(['install', 'multi-module'], callback);
@@ -145,7 +145,7 @@ describe('apm install', function() {
 
         it('logs an error when no compatible versions are available', function() {
           CSON.writeFileSync(path.join(resourcePath, 'package.json'), {version: '0.9.0'});
-          const packageDirectory = path.join(atomHome, 'packages', 'test-module');
+          const packageDirectory = path.join(atomiumHome, 'packages', 'test-module');
 
           const callback = jasmine.createSpy('callback');
           apm.run(['install', 'multi-module'], callback);
@@ -159,8 +159,8 @@ describe('apm install', function() {
         });
 
         return describe("when the package has been renamed", () => it('installs the package with the new name and removes the old package', function() {
-          const testRenameDirectory = path.join(atomHome, 'packages', 'test-rename');
-          const testModuleDirectory = path.join(atomHome, 'packages', 'test-module');
+          const testRenameDirectory = path.join(atomiumHome, 'packages', 'test-rename');
+          const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module');
           fs.makeTreeSync(testRenameDirectory);
           expect(fs.existsSync(testRenameDirectory)).toBeTruthy();
           expect(fs.existsSync(testModuleDirectory)).toBeFalsy();
@@ -183,8 +183,8 @@ describe('apm install', function() {
 
     describe('when multiple package names are specified', function() {
       it('installs all packages', function() {
-        const testModuleDirectory = path.join(atomHome, 'packages', 'test-module');
-        const testModule2Directory = path.join(atomHome, 'packages', 'test-module2');
+        const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module');
+        const testModule2Directory = path.join(atomiumHome, 'packages', 'test-module2');
 
         const callback = jasmine.createSpy('callback');
         apm.run(['install', "test-module", "test-module2", "test-module"], callback);
@@ -201,8 +201,8 @@ describe('apm install', function() {
       });
 
       return it("installs them in order and stops on the first failure", function() {
-        const testModuleDirectory = path.join(atomHome, 'packages', 'test-module');
-        const testModule2Directory = path.join(atomHome, 'packages', 'test-module2');
+        const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module');
+        const testModule2Directory = path.join(atomiumHome, 'packages', 'test-module2');
 
         const callback = jasmine.createSpy('callback');
         apm.run(['install', "test-module", "test-module-bad", "test-module2"], callback);
@@ -236,20 +236,20 @@ describe('apm install', function() {
     }));
 
     describe("when the packages directory does not exist", () => it("creates the packages directory and any intermediate directories that do not exist", function() {
-      atomHome = temp.path('apm-home-dir-');
-      process.env.ATOM_HOME = atomHome;
-      expect(fs.existsSync(atomHome)).toBe(false);
+      atomiumHome = temp.path('apm-home-dir-');
+      process.env.ATOMIUM_HOME = atomiumHome;
+      expect(fs.existsSync(atomiumHome)).toBe(false);
 
       const callback = jasmine.createSpy('callback');
       apm.run(['install', 'test-module'], callback);
 
       waitsFor('waiting for install to complete', 600000, () => callback.callCount === 1);
 
-      return runs(() => expect(fs.existsSync(atomHome)).toBe(true));
+      return runs(() => expect(fs.existsSync(atomiumHome)).toBe(true));
     }));
 
     describe("when the package contains symlinks", () => it("copies them correctly from the temp directory", function() {
-      const testModuleDirectory = path.join(atomHome, 'packages', 'test-module-with-symlink');
+      const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module-with-symlink');
 
       const callback = jasmine.createSpy('callback');
       apm.run(['install', "test-module-with-symlink"], callback);
@@ -269,7 +269,7 @@ describe('apm install', function() {
 
     describe("when the package installs binaries", () => // regression: caused by the existence of `.bin` in the install folder
     it("correctly installs the package ignoring any binaries", function() {
-      const testModuleDirectory = path.join(atomHome, 'packages', 'test-module-with-bin');
+      const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module-with-bin');
 
       const callback = jasmine.createSpy('callback');
       apm.run(['install', "test-module-with-bin"], callback);
@@ -284,8 +284,8 @@ describe('apm install', function() {
 
     describe('when a packages file is specified', function() {
       it('installs all the packages listed in the file', function() {
-        const testModuleDirectory = path.join(atomHome, 'packages', 'test-module');
-        const testModule2Directory = path.join(atomHome, 'packages', 'test-module2');
+        const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module');
+        const testModule2Directory = path.join(atomiumHome, 'packages', 'test-module2');
         const packagesFilePath = path.join(__dirname, 'fixtures', 'packages.txt');
 
         const callback = jasmine.createSpy('callback');
@@ -314,15 +314,15 @@ describe('apm install', function() {
       });
     });
 
-    describe('when the package is bundled with Atom', function() {
+    describe('when the package is bundled with Atomium', function() {
       it('installs from a repo-local package path', function() {
-        const atomRepoPath = temp.mkdirSync('apm-repo-dir-');
-        CSON.writeFileSync(path.join(atomRepoPath, 'package.json'), {packageDependencies: {'test-module-with-dependencies': 'file:./packages/test-module-with-dependencies'}});
-        const packageDirectory = path.join(atomRepoPath, 'packages', 'test-module-with-dependencies');
-        fs.makeTreeSync(path.join(atomRepoPath, 'packages'));
+        const atomiumRepoPath = temp.mkdirSync('apm-repo-dir-');
+        CSON.writeFileSync(path.join(atomiumRepoPath, 'package.json'), {packageDependencies: {'test-module-with-dependencies': 'file:./packages/test-module-with-dependencies'}});
+        const packageDirectory = path.join(atomiumRepoPath, 'packages', 'test-module-with-dependencies');
+        fs.makeTreeSync(path.join(atomiumRepoPath, 'packages'));
         wrench.copyDirSyncRecursive(path.join(__dirname, 'fixtures', 'test-module-with-dependencies'), packageDirectory);
         const originalPath = process.cwd();
-        process.chdir(atomRepoPath);
+        process.chdir(atomiumRepoPath);
 
         const callback = jasmine.createSpy('callback');
         apm.run(['install'], callback);
@@ -331,8 +331,8 @@ describe('apm install', function() {
 
         return runs(function() {
           process.chdir(originalPath);
-          expect(fs.existsSync(path.join(atomRepoPath, 'node_modules', 'test-module-with-dependencies', 'package.json'))).toBeTruthy();
-          expect(fs.existsSync(path.join(atomRepoPath, 'node_modules', 'test-module', 'package.json'))).toBeTruthy();
+          expect(fs.existsSync(path.join(atomiumRepoPath, 'node_modules', 'test-module-with-dependencies', 'package.json'))).toBeTruthy();
+          expect(fs.existsSync(path.join(atomiumRepoPath, 'node_modules', 'test-module', 'package.json'))).toBeTruthy();
           return expect(callback.mostRecentCall.args[0]).toEqual(null);
         });
       });
@@ -360,7 +360,7 @@ describe('apm install', function() {
 
     describe('when a deprecated package name is specified', () => it('does not install the package', function() {
       const callback = jasmine.createSpy('callback');
-      apm.run(['install', "atom-2048"], callback);
+      apm.run(['install', "atomium-2048"], callback);
 
       waitsFor('waiting for install to complete', 600000, () => callback.callCount === 1);
 
@@ -437,10 +437,10 @@ describe('apm install', function() {
       };
 
       beforeEach(function() {
-        const atomRepoPath = temp.mkdirSync('apm-repo-dir-');
-        CSON.writeFileSync(path.join(atomRepoPath, 'package.json'), packageJsonContents);
+        const atomiumRepoPath = temp.mkdirSync('apm-repo-dir-');
+        CSON.writeFileSync(path.join(atomiumRepoPath, 'package.json'), packageJsonContents);
         originalPath = process.cwd();
-        process.chdir(atomRepoPath);
+        process.chdir(atomiumRepoPath);
         const install = new Install();
         return packageDependencies = install.getPackageDependencies();
       });
@@ -468,10 +468,10 @@ describe('apm install', function() {
 
         waitsFor(10000, () => count === 1);
 
-        return runs(() => pkgJsonPath = path.join(process.env.ATOM_HOME, 'packages', 'test-git-repo', 'package.json'));
+        return runs(() => pkgJsonPath = path.join(process.env.ATOMIUM_HOME, 'packages', 'test-git-repo', 'package.json'));
       });
 
-      it('installs the repository with a working dir to $ATOM_HOME/packages', () => expect(fs.existsSync(pkgJsonPath)).toBeTruthy());
+      it('installs the repository with a working dir to $ATOMIUM_HOME/packages', () => expect(fs.existsSync(pkgJsonPath)).toBeTruthy());
 
       it('adds apmInstallSource to the package.json with the source and sha', function() {
         const sha = '8ae432341ac6708aff9bb619eb015da14e9d0c0f';
@@ -490,7 +490,7 @@ describe('apm install', function() {
         const allDeps = deps.concat(devDeps);
         expect(allDeps).toEqual(["tiny-node-module-one", "tiny-node-module-two"]);
         return allDeps.forEach(function(dep) {
-          const modPath = path.join(process.env.ATOM_HOME, 'packages', 'test-git-repo', 'node_modules', dep);
+          const modPath = path.join(process.env.ATOMIUM_HOME, 'packages', 'test-git-repo', 'node_modules', dep);
           return expect(fs.existsSync(modPath)).toBeTruthy();
         });
       });
@@ -508,7 +508,7 @@ describe('apm install', function() {
 
         waitsFor(10000, () => callback.callCount === 1);
 
-        return runs(() => pkgJsonPath = path.join(process.env.ATOM_HOME, 'packages', 'test-git-repo', 'package.json'));
+        return runs(() => pkgJsonPath = path.join(process.env.ATOMIUM_HOME, 'packages', 'test-git-repo', 'package.json'));
       });
 
       return it('logs the installation path and the package metadata for a package installed via git url', function() {
@@ -516,7 +516,7 @@ describe('apm install', function() {
         expect(process.stdout.write.calls.length).toBe(0);
         const json = JSON.parse(console.log.argsForCall[0][0]);
         expect(json.length).toBe(1);
-        expect(json[0].installPath).toBe(path.join(process.env.ATOM_HOME, 'packages', 'test-git-repo'));
+        expect(json[0].installPath).toBe(path.join(process.env.ATOMIUM_HOME, 'packages', 'test-git-repo'));
         expect(json[0].metadata.name).toBe('test-git-repo');
         return expect(json[0].metadata.apmInstallSource).toEqual({
           type: 'git',
@@ -538,9 +538,9 @@ describe('apm install', function() {
         expect(process.stdout.write.calls.length).toBe(0);
         const json = JSON.parse(console.log.argsForCall[0][0]);
         expect(json.length).toBe(2);
-        expect(json[0].installPath).toBe(path.join(process.env.ATOM_HOME, 'packages', 'test-module'));
+        expect(json[0].installPath).toBe(path.join(process.env.ATOMIUM_HOME, 'packages', 'test-module'));
         expect(json[0].metadata.name).toBe('test-module');
-        expect(json[1].installPath).toBe(path.join(process.env.ATOM_HOME, 'packages', 'test-module2'));
+        expect(json[1].installPath).toBe(path.join(process.env.ATOMIUM_HOME, 'packages', 'test-module2'));
         return expect(json[1].metadata.name).toBe('test-module2');
       });
     });
@@ -557,7 +557,7 @@ describe('apm install', function() {
         return runs(function() {
           expect(callback.mostRecentCall.args[0]).toBeNull();
 
-          const testModuleDirectory = path.join(atomHome, 'packages', 'native-package');
+          const testModuleDirectory = path.join(atomiumHome, 'packages', 'native-package');
           expect(fs.existsSync(path.join(testModuleDirectory, 'index.js'))).toBeTruthy();
           expect(fs.existsSync(path.join(testModuleDirectory, 'package.json'))).toBeTruthy();
           expect(fs.existsSync(path.join(testModuleDirectory, 'build', 'Release', 'native.node'))).toBeTruthy();

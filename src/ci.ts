@@ -25,9 +25,9 @@ module.exports =
 
     constructor() {
       super();
-      this.atomDirectory = config.getAtomDirectory();
-      this.atomNodeDirectory = path.join(this.atomDirectory, '.node-gyp');
-      this.atomNpmPath = config.getNpmCliPath();
+      this.atomiumDirectory = config.getAtomiumDirectory();
+      this.atomiumNodeDirectory = path.join(this.atomiumDirectory, '.node-gyp');
+      this.atomiumNpmPath = config.getNpmCliPath();
     }
 
     parseOptions(argv) {
@@ -64,14 +64,14 @@ but cannot be used to install new packages or dependencies.\
       ];
       if (options.argv.verbose) { installArgs.push('--verbose'); }
 
-      fs.makeTreeSync(this.atomDirectory);
+      fs.makeTreeSync(this.atomiumDirectory);
 
-      const env = _.extend({}, process.env, {HOME: this.atomNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
+      const env = _.extend({}, process.env, {HOME: this.atomiumNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
       this.addBuildEnvVars(env);
 
       const installOptions = {env, streaming: options.argv.verbose};
 
-      return this.fork(this.atomNpmPath, installArgs, installOptions, (...args) => {
+      return this.fork(this.atomiumNpmPath, installArgs, installOptions, (...args) => {
         return this.logCommandResults(callback, ...Array.from(args));
       });
     }
@@ -82,7 +82,7 @@ but cannot be used to install new packages or dependencies.\
 
       const commands = [];
       commands.push(callback => { return config.loadNpm((error, npm) => { this.npm = npm; return callback(error); }); });
-      commands.push(cb => this.loadInstalledAtomMetadata(cb));
+      commands.push(cb => this.loadInstalledAtomiumMetadata(cb));
       commands.push(cb => this.installModules(opts, cb));
 
       const iteratee = (item, next) => item(next);

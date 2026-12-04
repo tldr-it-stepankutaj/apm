@@ -32,12 +32,12 @@ describe('apm rebuild', function() {
 
     let live = false;
     server.listen(3000, '127.0.0.1', function() {
-      const atomHome = temp.mkdirSync('apm-home-dir-');
-      process.env.ATOM_HOME = atomHome;
-      process.env.ATOM_ELECTRON_URL = "http://localhost:3000/node";
-      process.env.ATOM_PACKAGES_URL = "http://localhost:3000/packages";
-      process.env.ATOM_ELECTRON_VERSION = 'v10.20.1';
-      process.env.ATOM_RESOURCE_PATH = temp.mkdirSync('atom-resource-path-');
+      const atomiumHome = temp.mkdirSync('apm-home-dir-');
+      process.env.ATOMIUM_HOME = atomiumHome;
+      process.env.ATOMIUM_ELECTRON_URL = "http://localhost:3000/node";
+      process.env.ATOMIUM_PACKAGES_URL = "http://localhost:3000/packages";
+      process.env.ATOMIUM_ELECTRON_VERSION = 'v10.20.1';
+      process.env.ATOMIUM_RESOURCE_PATH = temp.mkdirSync('atomium-resource-path-');
 
       originalPathEnv = process.env.PATH;
       process.env.PATH = "";

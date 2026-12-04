@@ -6,10 +6,10 @@ describe "__PackageName__ grammar", ->
 
   beforeEach ->
     waitsForPromise ->
-      atom.packages.activatePackage("language-__package-name__")
+      atomium.packages.activatePackage("language-__package-name__")
 
     runs ->
-      grammar = atom.grammars.grammarForScopeName("source.__package-name__")
+      grammar = atomium.grammars.grammarForScopeName("source.__package-name__")
 
   it "parses the grammar", ->
     expect(grammar).toBeTruthy()

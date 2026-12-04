@@ -46,12 +46,12 @@ module.exports =
       options.usage(`\
 Usage: apm login
 
-Enter your Atom.io API token and save it to the keychain. This token will
-be used to identify you when publishing packages to atom.io.\
+Enter your Atomium.app API token and save it to the keychain. This token will
+be used to identify you when publishing packages to atomium.app.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
-      return options.string('token').describe('token', 'atom.io API token');
+      return options.string('token').describe('token', 'atomium.app API token');
     }
 
     run(options) {
@@ -74,23 +74,23 @@ be used to identify you when publishing packages to atom.io.\
       if (state.token) { return Promise.resolve(state); }
 
       const welcome = `\
-Welcome to Atom!
+Welcome to Atomium!
 
 Before you can publish packages, you'll need an API token.
 
-Visit your account page on Atom.io ${'https://atom.io/account'.underline},
+Visit your account page on Atomium.app ${'https://atomium.app/account'.underline},
 copy the token and paste it below when prompted.
 \
 `;
       console.log(welcome);
 
-      return this.prompt({prompt: "Press [Enter] to open your account page on Atom.io."});
+      return this.prompt({prompt: "Press [Enter] to open your account page on Atomium.app."});
     }
 
     openURL(state) {
       if (state.token) { return Promise.resolve(state); }
 
-      return open('https://atom.io/account');
+      return open('https://atomium.app/account');
     }
 
     getToken(state) {

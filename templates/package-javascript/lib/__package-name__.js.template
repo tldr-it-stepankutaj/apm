@@ -1,7 +1,7 @@
 'use babel';
 
 import __PackageName__View from './__package-name__-view';
-import { CompositeDisposable } from 'atom';
+import { CompositeDisposable } from 'atomium';
 
 export default {
 
@@ -11,16 +11,16 @@ export default {
 
   activate(state) {
     this.__packageName__View = new __PackageName__View(state.__packageName__ViewState);
-    this.modalPanel = atom.workspace.addModalPanel({
+    this.modalPanel = atomium.workspace.addModalPanel({
       item: this.__packageName__View.getElement(),
       visible: false
     });
 
-    // Events subscribed to in atom's system can be easily cleaned up with a CompositeDisposable
+    // Events subscribed to in atomium's system can be easily cleaned up with a CompositeDisposable
     this.subscriptions = new CompositeDisposable();
 
     // Register command that toggles this view
-    this.subscriptions.add(atom.commands.add('atom-workspace', {
+    this.subscriptions.add(atomium.commands.add('atomium-workspace', {
       '__package-name__:toggle': () => this.toggle()
     }));
   },

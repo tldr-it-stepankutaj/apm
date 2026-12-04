@@ -142,7 +142,7 @@ on the option selected.\
 
     generateFromTemplate(packagePath, templatePath, packageName) {
       if (packageName == null) { packageName = path.basename(packagePath); }
-      const packageAuthor = process.env.GITHUB_USER || 'atom';
+      const packageAuthor = process.env.GITHUB_USER || 'atomium';
 
       fs.makeTreeSync(packagePath);
 

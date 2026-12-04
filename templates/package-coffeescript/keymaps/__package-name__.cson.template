@@ -6,6 +6,6 @@
 # the root workspace element.
 
 # For more detailed documentation see
-# https://atom.io/docs/latest/behind-atom-keymaps-in-depth
-'atom-workspace':
+# https://atomium.app/docs/latest/behind-atomium-keymaps-in-depth
+'atomium-workspace':
   'ctrl-alt-o': '__package-name__:toggle'

@@ -30,14 +30,14 @@ module.exports =
 
 Usage: apm link [<package_path>] [--name <package_name>]
 
-Create a symlink for the package in ~/.atom/packages. The package in the
+Create a symlink for the package in ~/.atomium/packages. The package in the
 current working directory is linked if no path is given.
 
 Run \`apm links\` to view all the currently linked packages.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
-      return options.alias('d', 'dev').boolean('dev').describe('dev', 'Link to ~/.atom/dev/packages');
+      return options.alias('d', 'dev').boolean('dev').describe('dev', 'Link to ~/.atomium/dev/packages');
     }
 
     run(options) {
@@ -55,9 +55,9 @@ Run \`apm links\` to view all the currently linked packages.\
       if (!packageName) { packageName = path.basename(linkPath); }
 
       if (options.argv.dev) {
-        targetPath = path.join(config.getAtomDirectory(), 'dev', 'packages', packageName);
+        targetPath = path.join(config.getAtomiumDirectory(), 'dev', 'packages', packageName);
       } else {
-        targetPath = path.join(config.getAtomDirectory(), 'packages', packageName);
+        targetPath = path.join(config.getAtomiumDirectory(), 'packages', packageName);
       }
 
       if (!fs.existsSync(linkPath)) {

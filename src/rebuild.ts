@@ -27,9 +27,9 @@ module.exports =
 
     constructor() {
       super();
-      this.atomDirectory = config.getAtomDirectory();
-      this.atomNodeDirectory = path.join(this.atomDirectory, '.node-gyp');
-      this.atomNpmPath = config.getNpmCliPath();
+      this.atomiumDirectory = config.getAtomiumDirectory();
+      this.atomiumNodeDirectory = path.join(this.atomiumDirectory, '.node-gyp');
+      this.atomiumNpmPath = config.getNpmCliPath();
     }
 
     parseOptions(argv) {
@@ -54,12 +54,12 @@ All the modules will be rebuilt if no module names are specified.\
       rebuildArgs.push(...Array.from(this.getNpmBuildFlags() || []));
       rebuildArgs.push(...Array.from(options.argv._ || []));
 
-      fs.makeTreeSync(this.atomDirectory);
+      fs.makeTreeSync(this.atomiumDirectory);
 
-      const env = _.extend({}, process.env, {HOME: this.atomNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
+      const env = _.extend({}, process.env, {HOME: this.atomiumNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
       this.addBuildEnvVars(env);
 
-      return this.fork(this.atomNpmPath, rebuildArgs, {env}, callback);
+      return this.fork(this.atomiumNpmPath, rebuildArgs, {env}, callback);
     }
 
     run(options) {
@@ -68,7 +68,7 @@ All the modules will be rebuilt if no module names are specified.\
 
       return config.loadNpm((error, npm) => {
         this.npm = npm;
-        return this.loadInstalledAtomMetadata(() => {
+        return this.loadInstalledAtomiumMetadata(() => {
           return this.forkNpmRebuild(options, (code, stderr) => {
             if (stderr == null) { stderr = ''; }
             if (code === 0) {

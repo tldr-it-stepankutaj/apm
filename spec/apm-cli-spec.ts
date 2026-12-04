@@ -33,10 +33,10 @@ describe('apm command line interface', function() {
     const callback = jasmine.createSpy('callback');
     apm.run(['-v', '--no-color'], callback);
 
-    const testAtomVersion = '0.0.0';
-    const tempAtomResourcePath = temp.mkdirSync('apm-resource-dir-');
-    fs.writeFileSync(path.join(tempAtomResourcePath, 'package.json'), JSON.stringify({version: testAtomVersion}));
-    process.env.ATOM_RESOURCE_PATH = tempAtomResourcePath;
+    const testAtomiumVersion = '0.0.0';
+    const tempAtomiumResourcePath = temp.mkdirSync('apm-resource-dir-');
+    fs.writeFileSync(path.join(tempAtomiumResourcePath, 'package.json'), JSON.stringify({version: testAtomiumVersion}));
+    process.env.ATOMIUM_RESOURCE_PATH = tempAtomiumResourcePath;
 
     waitsFor(() => callback.callCount === 1);
 
@@ -47,16 +47,16 @@ describe('apm command line interface', function() {
       expect(lines[0]).toBe(`apm  ${require('../package.json').version}`);
       expect(lines[1]).toBe(`npm  ${require('npm/package.json').version}`);
       expect(lines[2]).toBe(`node ${process.versions.node} ${process.arch}`);
-      return expect(lines[3]).toBe(`atom ${testAtomVersion}`);
+      return expect(lines[3]).toBe(`atomium ${testAtomiumVersion}`);
     });
   }));
 
-  describe('when the version flag is specified but env.ATOM_RESOURCE_PATH is not set', function() {
-    it('finds the installed Atom and prints the version', function() {
+  describe('when the version flag is specified but env.ATOMIUM_RESOURCE_PATH is not set', function() {
+    it('finds the installed Atomium and prints the version', function() {
       const callback = jasmine.createSpy('callback');
       apm.run(['-v', '--no-color'], callback);
 
-      process.env.ATOM_RESOURCE_PATH = '';
+      process.env.ATOMIUM_RESOURCE_PATH = '';
 
       waitsFor(() => callback.callCount === 1);
 
@@ -70,13 +70,13 @@ describe('apm command line interface', function() {
       });
     });
 
-    return describe('when the version flag is specified and apm is unable find package.json on the resourcePath', () => it('prints unknown atom version', function() {
+    return describe('when the version flag is specified and apm is unable find package.json on the resourcePath', () => it('prints unknown atomium version', function() {
       const callback = jasmine.createSpy('callback');
       apm.run(['-v', '--no-color'], callback);
 
-      const testAtomVersion = 'unknown';
-      const tempAtomResourcePath = temp.mkdirSync('apm-resource-dir-');
-      process.env.ATOM_RESOURCE_PATH = tempAtomResourcePath;
+      const testAtomiumVersion = 'unknown';
+      const tempAtomiumResourcePath = temp.mkdirSync('apm-resource-dir-');
+      process.env.ATOMIUM_RESOURCE_PATH = tempAtomiumResourcePath;
 
       waitsFor(() => callback.callCount === 1);
 
@@ -84,7 +84,7 @@ describe('apm command line interface', function() {
         expect(console.error).not.toHaveBeenCalled();
         expect(console.log).toHaveBeenCalled();
         const lines = console.log.argsForCall[0][0].split('\n');
-        return expect(lines[3]).toBe(`atom ${testAtomVersion}`);
+        return expect(lines[3]).toBe(`atomium ${testAtomiumVersion}`);
       });
     }));
   });

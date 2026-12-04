@@ -30,7 +30,7 @@ module.exports =
 
 Usage: apm search <package_name>
 
-Search for Atom packages/themes on the atom.io registry.\
+Search for Atomium packages/themes on the atomium.app registry.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
@@ -50,7 +50,7 @@ Search for Atom packages/themes on the atom.io registry.\
       }
 
       const requestSettings = {
-        url: `${config.getAtomPackagesUrl()}/search`,
+        url: `${config.getAtomiumPackagesUrl()}/search`,
         qs,
         json: true
       };
@@ -115,7 +115,7 @@ Search for Atom packages/themes on the atom.io registry.\
           });
 
           console.log();
-          console.log(`Use \`apm install\` to install them or visit ${'http://atom.io/packages'.underline} to read more about them.`);
+          console.log(`Use \`apm install\` to install them or visit ${'http://atomium.app/packages'.underline} to read more about them.`);
           console.log();
         }
 

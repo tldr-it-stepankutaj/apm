@@ -36,13 +36,13 @@ module.exports =
 
 Usage: apm star <package_name>...
 
-Star the given packages on https://atom.io
+Star the given packages on https://atomium.app
 
 Run \`apm stars\` to see all your starred packages.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
-      return options.boolean('installed').describe('installed', 'Star all packages in ~/.atom/packages');
+      return options.boolean('installed').describe('installed', 'Star all packages in ~/.atomium/packages');
     }
 
     starPackage(packageName, param, callback) {
@@ -52,7 +52,7 @@ Run \`apm stars\` to see all your starred packages.\
       process.stdout.write(`Starring ${packageName} `);
       const requestSettings = {
         json: true,
-        url: `${config.getAtomPackagesUrl()}/${packageName}/star`,
+        url: `${config.getAtomiumPackagesUrl()}/${packageName}/star`,
         headers: {
           authorization: token
         }
@@ -78,7 +78,7 @@ Run \`apm stars\` to see all your starred packages.\
 
     getInstalledPackageNames() {
       const installedPackages = [];
-      const userPackagesDirectory = path.join(config.getAtomDirectory(), 'packages');
+      const userPackagesDirectory = path.join(config.getAtomiumDirectory(), 'packages');
       for (var child of Array.from(fs.list(userPackagesDirectory))) {
         var manifestPath;
         if (!fs.isDirectorySync(path.join(userPackagesDirectory, child))) { continue; }

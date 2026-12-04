@@ -171,12 +171,12 @@ for (my $\${1:var} = 0; $$1 < \${2:expression}; $$1++) {
           expect(fs.readFileSync(path.join(themePath, 'styles', 'base.less'), 'utf8')).toContain(`\
 @import "syntax-variables";
 
-atom-text-editor {
+atomium-text-editor {
   background-color: @syntax-background-color;
   color: @syntax-text-color;
 }
 
-atom-text-editor .gutter {
+atomium-text-editor .gutter {
   background-color: @syntax-gutter-background-color;
   color: @syntax-gutter-text-color;
 }\

@@ -1,6 +1,6 @@
 {
   "name": "atom-package-manager",
-  "description": "Atom package manager",
+  "description": "Atomium package manager",
   "version": "1.0.0",
   "license": "MIT",
   "repository": {

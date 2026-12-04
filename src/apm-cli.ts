@@ -82,7 +82,7 @@ const parseOptions = function(args) {
   const options = yargs(args).help(false).version(false).wrap(Math.min(100, (process.stdout.columns || 80)));
   options.usage(`\
 
-apm - Atom Package Manager powered by https://atom.io
+apm - Atomium Package Manager powered by https://atomium.app
 
 Usage: apm <command>
 
@@ -125,14 +125,14 @@ const printVersions = function(args, callback) {
   const npmVersion = (left1 = require('npm/package.json').version) != null ? left1 : '';
   const nodeVersion = process.versions.node != null ? process.versions.node : '';
 
-  return getPythonVersion(pythonVersion => git.getGitVersion(gitVersion => getAtomVersion(function(atomVersion) {
+  return getPythonVersion(pythonVersion => git.getGitVersion(gitVersion => getAtomiumVersion(function(atomiumVersion) {
     let versions;
     if (args.json) {
       versions = {
         apm: apmVersion,
         npm: npmVersion,
         node: nodeVersion,
-        atom: atomVersion,
+        atomium: atomiumVersion,
         python: pythonVersion,
         git: gitVersion,
         nodeArch: process.arch
@@ -144,12 +144,12 @@ const printVersions = function(args, callback) {
     } else {
       if (pythonVersion == null) { pythonVersion = ''; }
       if (gitVersion == null) { gitVersion = ''; }
-      if (atomVersion == null) { atomVersion = ''; }
+      if (atomiumVersion == null) { atomiumVersion = ''; }
       versions =  `\
 ${'apm'.red}  ${apmVersion.red}
 ${'npm'.green}  ${npmVersion.green}
 ${'node'.blue} ${nodeVersion.blue} ${process.arch.blue}
-${'atom'.cyan} ${atomVersion.cyan}
+${'atomium'.cyan} ${atomiumVersion.cyan}
 ${'python'.yellow} ${pythonVersion.yellow}
 ${'git'.magenta} ${gitVersion.magenta}\
 `;
@@ -166,7 +166,7 @@ ${'git'.magenta} ${gitVersion.magenta}\
   })));
 };
 
-var getAtomVersion = callback => config.getResourcePath(function(resourcePath) {
+var getAtomiumVersion = callback => config.getResourcePath(function(resourcePath) {
   const unknownVersion = 'unknown';
   try {
     let left;

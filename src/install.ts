@@ -41,10 +41,10 @@ module.exports =
       super();
       this.installModules = this.installModules.bind(this);
       this.installGitPackageDependencies = this.installGitPackageDependencies.bind(this);
-      this.atomDirectory = config.getAtomDirectory();
-      this.atomPackagesDirectory = path.join(this.atomDirectory, 'packages');
-      this.atomNodeDirectory = path.join(this.atomDirectory, '.node-gyp');
-      this.atomNpmPath = config.getNpmCliPath();
+      this.atomiumDirectory = config.getAtomiumDirectory();
+      this.atomiumPackagesDirectory = path.join(this.atomiumDirectory, 'packages');
+      this.atomiumNodeDirectory = path.join(this.atomiumDirectory, '.node-gyp');
+      this.atomiumNpmPath = config.getNpmCliPath();
       this.repoLocalPackagePathRegex = /^file:(?!\/\/)(.*)/;
     }
 
@@ -59,7 +59,7 @@ Usage: apm install [<package_name>...]
        apm install --packages-file my-packages.txt
        apm i (with any of the previous argument usage)
 
-Install the given Atom package to ~/.atom/packages/<package_name>.
+Install the given Atomium package to ~/.atomium/packages/<package_name>.
 
 If no package name is given then all the dependencies in the package.json
 file are installed to the node_modules folder in the current working
@@ -70,7 +70,7 @@ package names to install with optional versions using the
 \`package-name@version\` syntax.\
 `
       );
-      options.alias('c', 'compatible').string('compatible').describe('compatible', 'Only install packages/themes compatible with this Atom version');
+      options.alias('c', 'compatible').string('compatible').describe('compatible', 'Only install packages/themes compatible with this Atomium version');
       options.alias('h', 'help').describe('help', 'Print this usage message');
       options.alias('s', 'silent').boolean('silent').describe('silent', 'Set the npm log level to silent');
       options.alias('q', 'quiet').boolean('quiet').describe('quiet', 'Set the npm log level to warn');
@@ -93,9 +93,9 @@ package names to install with optional versions using the
       if (options.argv.production) { installArgs.push('--omit=dev'); }
       if (options.argv.verbose) { installArgs.push('--verbose'); }
 
-      fs.makeTreeSync(this.atomDirectory);
+      fs.makeTreeSync(this.atomiumDirectory);
 
-      const env = _.extend({}, process.env, {HOME: this.atomNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
+      const env = _.extend({}, process.env, {HOME: this.atomiumNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
       this.addBuildEnvVars(env);
 
       const installOptions = {env};
@@ -108,7 +108,7 @@ package names to install with optional versions using the
         installOptions.cwd = installDirectory;
       }
 
-      return this.fork(this.atomNpmPath, installArgs, installOptions, (code, stderr, stdout) => {
+      return this.fork(this.atomiumNpmPath, installArgs, installOptions, (code, stderr, stdout) => {
         if (stderr == null) { stderr = ''; }
         if (stdout == null) { stdout = ''; }
         if (code === 0) {
@@ -120,7 +120,7 @@ package names to install with optional versions using the
             assert.equal(children.length, 1, "Expected there to only be one child in node_modules");
             child = children[0];
             const source = path.join(nodeModulesDirectory, child);
-            destination = path.join(this.atomPackagesDirectory, child);
+            destination = path.join(this.atomiumPackagesDirectory, child);
             commands.push(next => fs.cp(source, destination, next));
             commands.push(next => this.buildModuleCache(pack.name, next));
             commands.push(next => this.warmCompileCache(pack.name, next));
@@ -203,26 +203,26 @@ Run apm -v after installing Git to see what version has been detected.\
       if (options.argv.quiet) { installArgs.push('--quiet'); }
       if (options.argv.production) { installArgs.push('--omit=dev'); }
 
-      fs.makeTreeSync(this.atomDirectory);
+      fs.makeTreeSync(this.atomiumDirectory);
 
-      const env = _.extend({}, process.env, {HOME: this.atomNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
+      const env = _.extend({}, process.env, {HOME: this.atomiumNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
       this.addBuildEnvVars(env);
 
       const installOptions = {env};
       if (options.cwd) { installOptions.cwd = options.cwd; }
       if (this.verbose) { installOptions.streaming = true; }
 
-      return this.fork(this.atomNpmPath, installArgs, installOptions, callback);
+      return this.fork(this.atomiumNpmPath, installArgs, installOptions, callback);
     }
 
-    // Request package information from the atom.io API for a given package name.
+    // Request package information from the atomium.app API for a given package name.
     //
     // packageName - The string name of the package to request.
     // callback - The function to invoke when the request completes with an error
     //            as the first argument and an object as the second.
     requestPackage(packageName, callback) {
       const requestSettings = {
-        url: `${config.getAtomPackagesUrl()}/${packageName}`,
+        url: `${config.getAtomiumPackagesUrl()}/${packageName}`,
         json: true,
         retries: 4
       };
@@ -285,7 +285,7 @@ Run apm -v after installing Git to see what version has been detected.\
       if (!options.argv.json) {
         process.stdout.write(`Installing ${label} `);
         if (installGlobally) {
-          process.stdout.write(`to ${this.atomPackagesDirectory} `);
+          process.stdout.write(`to ${this.atomiumPackagesDirectory} `);
         }
       }
 
@@ -297,7 +297,7 @@ Run apm -v after installing Git to see what version has been detected.\
           if (packageVersion == null) { packageVersion = this.getLatestCompatibleVersion(pack); }
           if (!packageVersion) {
             this.logFailure();
-            callback(`No available version compatible with the installed Atom version: ${this.installedAtomVersion}`);
+            callback(`No available version compatible with the installed Atomium version: ${this.installedAtomiumVersion}`);
             return;
           }
 
@@ -312,7 +312,7 @@ Run apm -v after installing Git to see what version has been detected.\
           commands.push(next => this.installModule(options, pack, tarball, next));
           if (installGlobally && (packageName.localeCompare(pack.name, 'en', {sensitivity: 'accent'}) !== 0)) {
             commands.push((newPack, next) => { // package was renamed; delete old package folder
-              fs.removeSync(path.join(this.atomPackagesDirectory, packageName));
+              fs.removeSync(path.join(this.atomiumPackagesDirectory, packageName));
               return next(null, newPack);
             });
           }
@@ -448,10 +448,10 @@ Run apm -v after installing Git to see what version has been detected.\
       }
     }
 
-    createAtomDirectories() {
-      fs.makeTreeSync(this.atomDirectory);
-      fs.makeTreeSync(this.atomPackagesDirectory);
-      return fs.makeTreeSync(this.atomNodeDirectory);
+    createAtomiumDirectories() {
+      fs.makeTreeSync(this.atomiumDirectory);
+      fs.makeTreeSync(this.atomiumPackagesDirectory);
+      return fs.makeTreeSync(this.atomiumNodeDirectory);
     }
 
     // Compile a sample native module to see if a useable native build toolchain
@@ -466,9 +466,9 @@ Run apm -v after installing Git to see what version has been detected.\
         `--dist-url=${config.getElectronUrl()}`,
         `--arch=${config.getElectronArch()}`];
 
-      fs.makeTreeSync(this.atomDirectory);
+      fs.makeTreeSync(this.atomiumDirectory);
 
-      const env = _.extend({}, process.env, {HOME: this.atomNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
+      const env = _.extend({}, process.env, {HOME: this.atomiumNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
       this.addBuildEnvVars(env);
 
       const buildOptions = {env, cwd: path.resolve(__dirname, '..', 'native-module')};
@@ -493,14 +493,14 @@ Run apm -v after installing Git to see what version has been detected.\
     }
 
     buildModuleCache(packageName, callback) {
-      const packageDirectory = path.join(this.atomPackagesDirectory, packageName);
+      const packageDirectory = path.join(this.atomiumPackagesDirectory, packageName);
       const rebuildCacheCommand = new RebuildModuleCache();
       return rebuildCacheCommand.rebuild(packageDirectory, () => // Ignore cache errors and just finish the install
       callback());
     }
 
     warmCompileCache(packageName, callback) {
-      const packageDirectory = path.join(this.atomPackagesDirectory, packageName);
+      const packageDirectory = path.join(this.atomiumPackagesDirectory, packageName);
 
       return this.getResourcePath(resourcePath => {
         try {
@@ -510,7 +510,7 @@ Run apm -v after installing Git to see what version has been detected.\
 
           const onFile = filePath => {
             try {
-              return CompileCache.addPathToCache(filePath, this.atomDirectory);
+              return CompileCache.addPathToCache(filePath, this.atomiumDirectory);
             } catch (error) {}
           };
 
@@ -522,19 +522,19 @@ Run apm -v after installing Git to see what version has been detected.\
 
     isBundledPackage(packageName, callback) {
       return this.getResourcePath(function(resourcePath) {
-        let atomMetadata;
+        let atomiumMetadata;
         try {
-          atomMetadata = JSON.parse(fs.readFileSync(path.join(resourcePath, 'package.json')));
+          atomiumMetadata = JSON.parse(fs.readFileSync(path.join(resourcePath, 'package.json')));
         } catch (error) {
           return callback(false);
         }
 
-        return callback(__guard__(atomMetadata != null ? atomMetadata.packageDependencies : undefined, x => x.hasOwnProperty(packageName)));
+        return callback(__guard__(atomiumMetadata != null ? atomiumMetadata.packageDependencies : undefined, x => x.hasOwnProperty(packageName)));
       });
     }
 
     getLatestCompatibleVersion(pack) {
-      if (!this.installedAtomVersion) {
+      if (!this.installedAtomiumVersion) {
         if (isDeprecatedPackage(pack.name, pack.releases.latest)) {
           return null;
         } else {
@@ -550,9 +550,9 @@ Run apm -v after installing Git to see what version has been detected.\
         if (!metadata) { continue; }
         if (isDeprecatedPackage(pack.name, version)) { continue; }
 
-        var engine = (metadata.engines != null ? metadata.engines.atom : undefined) != null ? (metadata.engines != null ? metadata.engines.atom : undefined) : '*';
+        var engine = (metadata.engines != null ? metadata.engines.atomium : undefined) != null ? (metadata.engines != null ? metadata.engines.atomium : undefined) : '*';
         if (!semver.validRange(engine)) { continue; }
-        if (!semver.satisfies(this.installedAtomVersion, engine)) { continue; }
+        if (!semver.satisfies(this.installedAtomiumVersion, engine)) { continue; }
 
         if (latestVersion == null) { latestVersion = version; }
         if (semver.gt(version, latestVersion)) { latestVersion = version; }
@@ -568,7 +568,7 @@ Run apm -v after installing Git to see what version has been detected.\
     installGitPackage(packageUrl, options, callback) {
       const tasks = [];
 
-      const cloneDir = temp.mkdirSync("atom-git-package-clone-");
+      const cloneDir = temp.mkdirSync("atomium-git-package-clone-");
 
       tasks.push((data, next) => {
         const urls = this.getNormalizedGitUrls(packageUrl);
@@ -606,7 +606,7 @@ Run apm -v after installing Git to see what version has been detected.\
 
       tasks.push((data, next) => {
         const {name} = data.metadata;
-        const targetDir = path.join(this.atomPackagesDirectory, name);
+        const targetDir = path.join(this.atomiumPackagesDirectory, name);
         if (!options.argv.json) { process.stdout.write(`Moving ${name} to ${targetDir} `); }
         return fs.cp(cloneDir, targetDir, err => {
           if (err) {
@@ -684,12 +684,12 @@ Run apm -v after installing Git to see what version has been detected.\
       options = this.parseOptions(options.commandArgs);
       const packagesFilePath = options.argv['packages-file'];
 
-      this.createAtomDirectories();
+      this.createAtomiumDirectories();
 
       if (options.argv.check) {
         config.loadNpm((error, npm) => {
           this.npm = npm;
-          return this.loadInstalledAtomMetadata(() => {
+          return this.loadInstalledAtomiumMetadata(() => {
             return this.checkNativeBuildTools(callback);
           });
         });
@@ -720,9 +720,9 @@ Run apm -v after installing Git to see what version has been detected.\
           return this.isBundledPackage(name, isBundledPackage => {
             if (isBundledPackage) {
               console.error(`\
-The ${name} package is bundled with Atom and should not be explicitly installed.
+The ${name} package is bundled with Atomium and should not be explicitly installed.
 You can run \`apm uninstall ${name}\` to uninstall it and then the version bundled
-with Atom will be used.\
+with Atomium will be used.\
 `.yellow
               );
             }
@@ -745,7 +745,7 @@ with Atom will be used.\
 
       const commands = [];
       commands.push(callback => { return config.loadNpm((error, npm) => { this.npm = npm; return callback(error); }); });
-      commands.push(callback => this.loadInstalledAtomMetadata(() => callback()));
+      commands.push(callback => this.loadInstalledAtomiumMetadata(() => callback()));
       packageNames.forEach(packageName => commands.push(callback => installPackage(packageName, callback)));
       const iteratee = (item, next) => item(next);
       return async.mapSeries(commands, iteratee, function(err, installedPackagesInfo) {

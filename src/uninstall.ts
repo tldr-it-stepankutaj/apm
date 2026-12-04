@@ -33,12 +33,12 @@ module.exports =
 
 Usage: apm uninstall <package_name>...
 
-Delete the installed package(s) from the ~/.atom/packages directory.\
+Delete the installed package(s) from the ~/.atomium/packages directory.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
-      options.alias('d', 'dev').boolean('dev').describe('dev', 'Uninstall from ~/.atom/dev/packages');
-      return options.boolean('hard').describe('hard', 'Uninstall from ~/.atom/packages and ~/.atom/dev/packages');
+      options.alias('d', 'dev').boolean('dev').describe('dev', 'Uninstall from ~/.atomium/dev/packages');
+      return options.boolean('hard').describe('hard', 'Uninstall from ~/.atomium/packages and ~/.atomium/dev/packages');
     }
 
     getPackageVersion(packageDirectory) {
@@ -56,7 +56,7 @@ Delete the installed package(s) from the ~/.atom/packages directory.\
         if (!token) { return callback(); }
 
         const requestOptions = {
-          url: `${config.getAtomPackagesUrl()}/${packageName}/versions/${packageVersion}/events/uninstall`,
+          url: `${config.getAtomiumPackagesUrl()}/${packageName}/versions/${packageVersion}/events/uninstall`,
           json: true,
           headers: {
             authorization: token
@@ -77,8 +77,8 @@ Delete the installed package(s) from the ~/.atom/packages directory.\
         return;
       }
 
-      const packagesDirectory = path.join(config.getAtomDirectory(), 'packages');
-      const devPackagesDirectory = path.join(config.getAtomDirectory(), 'dev', 'packages');
+      const packagesDirectory = path.join(config.getAtomiumDirectory(), 'packages');
+      const devPackagesDirectory = path.join(config.getAtomiumDirectory(), 'dev', 'packages');
 
       const uninstallsToRegister = [];
       let uninstallError = null;

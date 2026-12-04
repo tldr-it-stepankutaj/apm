@@ -31,28 +31,28 @@ module.exports =
 
 Usage: apm view <package_name>
 
-View information about a package/theme in the atom.io registry.\
+View information about a package/theme in the atomium.app registry.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
       options.boolean('json').describe('json', 'Output featured packages as JSON array');
-      return options.string('compatible').describe('compatible', 'Show the latest version compatible with this Atom version');
+      return options.string('compatible').describe('compatible', 'Show the latest version compatible with this Atomium version');
     }
 
-    loadInstalledAtomVersion(options, callback) {
+    loadInstalledAtomiumVersion(options, callback) {
       return process.nextTick(() => {
-        let installedAtomVersion;
+        let installedAtomiumVersion;
         if (options.argv.compatible) {
           const version = this.normalizeVersion(options.argv.compatible);
-          if (semver.valid(version)) { installedAtomVersion = version; }
+          if (semver.valid(version)) { installedAtomiumVersion = version; }
         }
-        return callback(installedAtomVersion);
+        return callback(installedAtomiumVersion);
       });
     }
 
     getLatestCompatibleVersion(pack, options, callback) {
-      return this.loadInstalledAtomVersion(options, function(installedAtomVersion) {
-        if (!installedAtomVersion) { return callback(pack.releases.latest); }
+      return this.loadInstalledAtomiumVersion(options, function(installedAtomiumVersion) {
+        if (!installedAtomiumVersion) { return callback(pack.releases.latest); }
 
         let latestVersion = null;
         const object = pack.versions != null ? pack.versions : {};
@@ -61,9 +61,9 @@ View information about a package/theme in the atom.io registry.\
           if (!semver.valid(version)) { continue; }
           if (!metadata) { continue; }
 
-          var engine = (metadata.engines != null ? metadata.engines.atom : undefined) != null ? (metadata.engines != null ? metadata.engines.atom : undefined) : '*';
+          var engine = (metadata.engines != null ? metadata.engines.atomium : undefined) != null ? (metadata.engines != null ? metadata.engines.atomium : undefined) : '*';
           if (!semver.validRange(engine)) { continue; }
-          if (!semver.satisfies(installedAtomVersion, engine)) { continue; }
+          if (!semver.satisfies(installedAtomiumVersion, engine)) { continue; }
 
           if (latestVersion == null) { latestVersion = version; }
           if (semver.gt(version, latestVersion)) { latestVersion = version; }
@@ -82,7 +82,7 @@ View information about a package/theme in the atom.io registry.\
 
     getPackage(packageName, options, callback) {
       const requestSettings = {
-        url: `${config.getAtomPackagesUrl()}/${packageName}`,
+        url: `${config.getAtomiumPackagesUrl()}/${packageName}`,
         json: true
       };
       return request.get(requestSettings, (error, response, body) => {

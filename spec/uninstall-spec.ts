@@ -13,16 +13,16 @@ const apm = require('../lib/apm-cli');
 const createPackage = function(packageName, includeDev) {
   let devPackagePath;
   if (includeDev == null) { includeDev = false; }
-  const atomHome = temp.mkdirSync('apm-home-dir-');
-  const packagePath = path.join(atomHome, 'packages', packageName);
+  const atomiumHome = temp.mkdirSync('apm-home-dir-');
+  const packagePath = path.join(atomiumHome, 'packages', packageName);
   fs.makeTreeSync(path.join(packagePath, 'lib'));
   fs.writeFileSync(path.join(packagePath, 'package.json'), "{}");
   if (includeDev) {
-    devPackagePath = path.join(atomHome, 'dev', 'packages', packageName);
+    devPackagePath = path.join(atomiumHome, 'dev', 'packages', packageName);
     fs.makeTreeSync(path.join(devPackagePath, 'lib'));
     fs.writeFileSync(path.join(devPackagePath, 'package.json'), "{}");
   }
-  process.env.ATOM_HOME = atomHome;
+  process.env.ATOMIUM_HOME = atomiumHome;
   return {packagePath, devPackagePath};
 };
 
@@ -30,7 +30,7 @@ describe('apm uninstall', function() {
   beforeEach(function() {
     silenceOutput();
     spyOnToken();
-    return process.env.ATOM_API_URL = 'http://localhost:5432';
+    return process.env.ATOMIUM_API_URL = 'http://localhost:5432';
   });
 
   describe('when no package is specified', () => it('logs an error and exits', function() {
@@ -114,14 +114,14 @@ describe('apm uninstall', function() {
     }));
 
     return describe("--hard", () => it("deletes the packages from the both packages folders", function() {
-      const atomHome = temp.mkdirSync('apm-home-dir-');
-      const packagePath = path.join(atomHome, 'packages', 'test-package');
+      const atomiumHome = temp.mkdirSync('apm-home-dir-');
+      const packagePath = path.join(atomiumHome, 'packages', 'test-package');
       fs.makeTreeSync(path.join(packagePath, 'lib'));
       fs.writeFileSync(path.join(packagePath, 'package.json'), "{}");
-      const devPackagePath = path.join(atomHome, 'dev', 'packages', 'test-package');
+      const devPackagePath = path.join(atomiumHome, 'dev', 'packages', 'test-package');
       fs.makeTreeSync(path.join(devPackagePath, 'lib'));
       fs.writeFileSync(path.join(devPackagePath, 'package.json'), "{}");
-      process.env.ATOM_HOME = atomHome;
+      process.env.ATOMIUM_HOME = atomiumHome;
 
       expect(fs.existsSync(packagePath)).toBeTruthy();
       const callback = jasmine.createSpy('callback');

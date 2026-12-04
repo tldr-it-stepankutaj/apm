@@ -24,10 +24,10 @@ describe('apm publish', function() {
 
     let live = false;
     server.listen(3000, '127.0.0.1', function() {
-      const atomHome = temp.mkdirSync('apm-home-dir-');
-      process.env.ATOM_HOME = atomHome;
-      process.env.ATOM_API_URL = "http://localhost:3000/api";
-      process.env.ATOM_RESOURCE_PATH = temp.mkdirSync('atom-resource-path-');
+      const atomiumHome = temp.mkdirSync('apm-home-dir-');
+      process.env.ATOMIUM_HOME = atomiumHome;
+      process.env.ATOMIUM_API_URL = "http://localhost:3000/api";
+      process.env.ATOMIUM_RESOURCE_PATH = temp.mkdirSync('atomium-resource-path-');
       return live = true;
     });
     return waitsFor(() => live);
@@ -67,13 +67,13 @@ describe('apm publish', function() {
     return runs(() => expect(callback.mostRecentCall.args[0].message).toBe('Package must be in a Git repository before publishing: https://help.github.com/articles/create-a-repo'));
   });
 
-  it("validates the engines.atom range in the package.json file", function() {
+  it("validates the engines.atomium range in the package.json file", function() {
     const packageToPublish = temp.mkdirSync('apm-test-package-');
     const metadata = {
       name: 'test',
       version: '1.0.0',
       engines: {
-        atom: '><>'
+        atomium: '><>'
       }
     };
     fs.writeFileSync(path.join(packageToPublish, 'package.json'), JSON.stringify(metadata));
@@ -83,7 +83,7 @@ describe('apm publish', function() {
 
     waitsFor('waiting for publish to complete', 600000, () => callback.callCount === 1);
 
-    return runs(() => expect(callback.mostRecentCall.args[0].message).toBe('The Atom engine range in the package.json file is invalid: ><>'));
+    return runs(() => expect(callback.mostRecentCall.args[0].message).toBe('The Atomium engine range in the package.json file is invalid: ><>'));
   });
 
   it("validates the dependency semver ranges in the package.json file", function() {
@@ -92,7 +92,7 @@ describe('apm publish', function() {
       name: 'test',
       version: '1.0.0',
       engines: {
-        atom: '1'
+        atomium: '1'
       },
       dependencies: {
         abc: 'git://github.com/user/project.git',
@@ -116,7 +116,7 @@ describe('apm publish', function() {
       name: 'test',
       version: '1.0.0',
       engines: {
-        atom: '1'
+        atomium: '1'
       },
       dependencies: {
         foo: '^5'

@@ -135,17 +135,17 @@ module.exports =
     }
   }
 
-  loadInstalledAtomMetadata(callback) {
+  loadInstalledAtomiumMetadata(callback) {
     return this.getResourcePath(resourcePath => {
       let electronVersion;
       try {
         let left, version;
         ({version, electronVersion} = (left = require(path.join(resourcePath, 'package.json'))) != null ? left : {});
         version = this.normalizeVersion(version);
-        if (semver.valid(version)) { this.installedAtomVersion = version; }
+        if (semver.valid(version)) { this.installedAtomiumVersion = version; }
       } catch (error) {}
 
-      this.electronVersion = process.env.ATOM_ELECTRON_VERSION != null ? process.env.ATOM_ELECTRON_VERSION : electronVersion;
+      this.electronVersion = process.env.ATOMIUM_ELECTRON_VERSION != null ? process.env.ATOMIUM_ELECTRON_VERSION : electronVersion;
       if (this.electronVersion == null) {
         throw new Error('Could not determine Electron version');
       }
@@ -175,7 +175,7 @@ module.exports =
 
   getNpmBuildFlags() {
     // Target/arch/disturl are passed through npm_config_* (see addBuildEnvVars).
-    // Native addons of Atom packages need their install scripts, as with npm 6.
+    // Native addons of Atomium packages need their install scripts, as with npm 6.
     // apm installs packages from registry tarball URLs and git repositories, which
     // npm >= 12 only allows with the --allow-* options.
     return ['--dangerously-allow-all-scripts', '--allow-remote=all', '--allow-git=all', '--allow-file=all', '--allow-directory=all'];

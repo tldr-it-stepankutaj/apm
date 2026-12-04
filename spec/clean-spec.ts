@@ -35,10 +35,10 @@ describe('apm clean', function() {
     let live = false;
     server.listen(3000, '127.0.0.1', function() {
       console.log("Server started");
-      const atomHome = temp.mkdirSync('apm-home-dir-');
-      process.env.ATOM_HOME = atomHome;
-      process.env.ATOM_ELECTRON_URL = "http://localhost:3000/node";
-      process.env.ATOM_ELECTRON_VERSION = 'v10.20.1';
+      const atomiumHome = temp.mkdirSync('apm-home-dir-');
+      process.env.ATOMIUM_HOME = atomiumHome;
+      process.env.ATOMIUM_ELECTRON_URL = "http://localhost:3000/node";
+      process.env.ATOMIUM_ELECTRON_VERSION = 'v10.20.1';
       process.env.npm_config_registry = 'http://localhost:3000/';
 
       moduleDirectory = path.join(temp.mkdirSync('apm-test-module-'), 'test-module-with-dependencies');
@@ -76,11 +76,11 @@ describe('apm clean', function() {
   });
 
   return it('uninstalls a scoped package', function() {
-    const removedPath = path.join(moduleDirectory, 'node_modules/@types/atom');
+    const removedPath = path.join(moduleDirectory, 'node_modules/@types/atomium');
     fs.makeTreeSync(removedPath);
     fs.writeFileSync(
       path.join(removedPath, 'package.json'),
-      '{"name": "@types/atom", "version": "1.0.0", "dependencies": {}}',
+      '{"name": "@types/atomium", "version": "1.0.0", "dependencies": {}}',
       'utf8'
     );
 

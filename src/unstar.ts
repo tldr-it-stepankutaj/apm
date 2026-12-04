@@ -29,7 +29,7 @@ module.exports =
 
 Usage: apm unstar <package_name>...
 
-Unstar the given packages on https://atom.io
+Unstar the given packages on https://atomium.app
 
 Run \`apm stars\` to see all your starred packages.\
 `
@@ -42,7 +42,7 @@ Run \`apm stars\` to see all your starred packages.\
       process.stdout.write(`Unstarring ${packageName} `);
       const requestSettings = {
         json: true,
-        url: `${config.getAtomPackagesUrl()}/${packageName}/star`,
+        url: `${config.getAtomiumPackagesUrl()}/${packageName}/star`,
         headers: {
           authorization: token
         }

@@ -24,7 +24,7 @@ const temp = require('temp');
 const fs = require('./fs');
 const request = require('./request');
 
-// Convert a TextMate bundle to an Atom package
+// Convert a TextMate bundle to an Atomium package
 module.exports =
 (PackageConverter = class PackageConverter {
   constructor(sourcePath, destinationPath) {
@@ -63,7 +63,7 @@ module.exports =
   }
 
   downloadBundle(callback) {
-    const tempPath = temp.mkdirSync('atom-bundle-');
+    const tempPath = temp.mkdirSync('atomium-bundle-');
     const requestOptions = {url: this.getDownloadUrl()};
     return request.createReadStream(requestOptions, readStream => {
       readStream.on('response', function({headers, statusCode}) {

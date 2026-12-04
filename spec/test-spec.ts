@@ -23,8 +23,8 @@ describe("apm test", function() {
     return specPath = path.join(currentDir, 'spec');
   });
 
-  it("calls atom to test", function() {
-    const atomSpawn = spyOn(child_process, 'spawn').andReturn({
+  it("calls atomium to test", function() {
+    const atomiumSpawn = spyOn(child_process, 'spawn').andReturn({
       stdout: {
         on() {}
       },
@@ -35,16 +35,16 @@ describe("apm test", function() {
     });
     apm.run(['test']);
 
-    waitsFor('waiting for test to complete', () => atomSpawn.callCount === 1);
+    waitsFor('waiting for test to complete', () => atomiumSpawn.callCount === 1);
 
     return runs(function() {
-      // On Windows, there's a suffix (atom.cmd), so we only check that atom is _included_ in the path
-      expect(atomSpawn.mostRecentCall.args[0].indexOf('atom')).not.toBe(-1);
-      expect(atomSpawn.mostRecentCall.args[1][0]).toEqual('--dev');
-      expect(atomSpawn.mostRecentCall.args[1][1]).toEqual('--test');
-      expect(atomSpawn.mostRecentCall.args[1][2]).toEqual(specPath);
+      // On Windows, there's a suffix (atomium.cmd), so we only check that atomium is _included_ in the path
+      expect(atomiumSpawn.mostRecentCall.args[0].indexOf('atomium')).not.toBe(-1);
+      expect(atomiumSpawn.mostRecentCall.args[1][0]).toEqual('--dev');
+      expect(atomiumSpawn.mostRecentCall.args[1][1]).toEqual('--test');
+      expect(atomiumSpawn.mostRecentCall.args[1][2]).toEqual(specPath);
       if (process.platform !== 'win32') {
-        return expect(atomSpawn.mostRecentCall.args[2].streaming).toBeTruthy();
+        return expect(atomiumSpawn.mostRecentCall.args[2].streaming).toBeTruthy();
       }
     });
   });
@@ -54,7 +54,7 @@ describe("apm test", function() {
 
     const returnWithCode = function(type, code) {
       callback = jasmine.createSpy('callback');
-      const atomReturnFn = function(e, fn) { if (e === type) { return fn(code); } };
+      const atomiumReturnFn = function(e, fn) { if (e === type) { return fn(code); } };
       spyOn(child_process, 'spawn').andReturn({
         stdout: {
           on() {}
@@ -62,7 +62,7 @@ describe("apm test", function() {
         stderr: {
           on() {}
         },
-        on: atomReturnFn,
+        on: atomiumReturnFn,
         removeListener() {}
       }); // no op
       return apm.run(['test'], callback);

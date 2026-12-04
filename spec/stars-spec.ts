@@ -13,7 +13,7 @@ const temp = require('temp');
 const apm = require('../lib/apm-cli');
 
 describe('apm stars', function() {
-  let [atomHome, server] = Array.from([]);
+  let [atomiumHome, server] = Array.from([]);
 
   beforeEach(function() {
     silenceOutput();
@@ -35,12 +35,12 @@ describe('apm stars', function() {
 
     let live = false;
     server.listen(3000, '127.0.0.1', function() {
-      atomHome = temp.mkdirSync('apm-home-dir-');
-      process.env.ATOM_HOME = atomHome;
-      process.env.ATOM_API_URL = "http://localhost:3000";
-      process.env.ATOM_ELECTRON_URL = "http://localhost:3000/node";
-      process.env.ATOM_PACKAGES_URL = "http://localhost:3000/packages";
-      process.env.ATOM_ELECTRON_VERSION = 'v10.20.1';
+      atomiumHome = temp.mkdirSync('apm-home-dir-');
+      process.env.ATOMIUM_HOME = atomiumHome;
+      process.env.ATOMIUM_API_URL = "http://localhost:3000";
+      process.env.ATOMIUM_ELECTRON_URL = "http://localhost:3000/node";
+      process.env.ATOMIUM_PACKAGES_URL = "http://localhost:3000/packages";
+      process.env.ATOMIUM_ELECTRON_VERSION = 'v10.20.1';
       process.env.npm_config_registry = 'http://localhost:3000/';
 
       return live = true;
@@ -80,7 +80,7 @@ describe('apm stars', function() {
   }));
 
   describe("when the install flag is specified", () => it("installs all of the stars", function() {
-    const testModuleDirectory = path.join(atomHome, 'packages', 'test-module');
+    const testModuleDirectory = path.join(atomiumHome, 'packages', 'test-module');
     expect(fs.existsSync(testModuleDirectory)).toBeFalsy();
     const callback = jasmine.createSpy('callback');
     apm.run(['stars', '--user', 'hubot', '--install'], callback);

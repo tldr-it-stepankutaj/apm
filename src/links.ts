@@ -25,8 +25,8 @@ module.exports =
 
     constructor() {
       super();
-      this.devPackagesPath = path.join(config.getAtomDirectory(), 'dev', 'packages');
-      this.packagesPath = path.join(config.getAtomDirectory(), 'packages');
+      this.devPackagesPath = path.join(config.getAtomiumDirectory(), 'dev', 'packages');
+      this.packagesPath = path.join(config.getAtomiumDirectory(), 'packages');
     }
 
     parseOptions(argv) {
@@ -35,8 +35,8 @@ module.exports =
 
 Usage: apm links
 
-List all of the symlinked atom packages in ~/.atom/packages and
-~/.atom/dev/packages.\
+List all of the symlinked atomium packages in ~/.atomium/packages and
+~/.atomium/dev/packages.\
 `
       );
       return options.alias('h', 'help').describe('help', 'Print this usage message');

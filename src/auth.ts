@@ -19,10 +19,10 @@ try {
   }
 }
 
-const tokenName = 'Atom.io API Token';
+const tokenName = 'Atomium.app API Token';
 
 module.exports = {
-  // Get the Atom.io API token from the keychain.
+  // Get the Atomium.app API token from the keychain.
   //
   // callback - A function to call with an error as the first argument and a
   //            string token as the second argument.
@@ -35,12 +35,12 @@ module.exports = {
           return Promise.reject();
         }}).catch(function() {
         let token;
-        if ((token = process.env.ATOM_ACCESS_TOKEN)) {
+        if ((token = process.env.ATOMIUM_ACCESS_TOKEN)) {
           return callback(null, token);
         } else {
           return callback(`\
-No Atom.io API token in keychain
-Run \`apm login\` or set the \`ATOM_ACCESS_TOKEN\` environment variable.\
+No Atomium.app API token in keychain
+Run \`apm login\` or set the \`ATOMIUM_ACCESS_TOKEN\` environment variable.\
 `
           );
         }
@@ -51,6 +51,6 @@ Run \`apm login\` or set the \`ATOM_ACCESS_TOKEN\` environment variable.\
   //
   // token - A string token to save.
   saveToken(token) {
-    return keytar.setPassword(tokenName, 'atom.io', token);
+    return keytar.setPassword(tokenName, 'atomium.app', token);
   }
 };

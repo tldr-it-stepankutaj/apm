@@ -34,19 +34,19 @@ to the current working directory).\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
-      return options.alias('p', 'path').string('path').describe('path', 'Path to atom command');
+      return options.alias('p', 'path').string('path').describe('path', 'Path to atomium command');
     }
 
     run(options) {
-      let atomCommand;
+      let atomiumCommand;
       const {callback} = options;
       options = this.parseOptions(options.commandArgs);
       const {env} = process;
 
-      if (options.argv.path) { atomCommand = options.argv.path; }
-      if (!fs.existsSync(atomCommand)) {
-        atomCommand = 'atomium';
-        if (process.platform === 'win32') { atomCommand += '.cmd'; }
+      if (options.argv.path) { atomiumCommand = options.argv.path; }
+      if (!fs.existsSync(atomiumCommand)) {
+        atomiumCommand = 'atomium';
+        if (process.platform === 'win32') { atomiumCommand += '.cmd'; }
       }
 
       const packagePath = process.cwd();
@@ -58,7 +58,7 @@ to the current working directory).\
         const logFilePath = logFile.path;
         testArgs.push(`--log-file=${logFilePath}`);
 
-        return this.spawn(atomCommand, testArgs, function(code) {
+        return this.spawn(atomiumCommand, testArgs, function(code) {
           try {
             const loggedOutput = fs.readFileSync(logFilePath, 'utf8');
             if (loggedOutput) { process.stdout.write(`${loggedOutput}\n`); }
@@ -68,18 +68,18 @@ to the current working directory).\
             process.stdout.write('Tests passed\n'.green);
             return callback();
           } else if ((code != null ? code.message : undefined)) {
-            return callback(`Error spawning Atom: ${code.message}`);
+            return callback(`Error spawning Atomium: ${code.message}`);
           } else {
             return callback('Tests failed');
           }
         });
       } else {
-        return this.spawn(atomCommand, testArgs, {env, streaming: true}, function(code) {
+        return this.spawn(atomiumCommand, testArgs, {env, streaming: true}, function(code) {
           if (code === 0) {
             process.stdout.write('Tests passed\n'.green);
             return callback();
           } else if ((code != null ? code.message : undefined)) {
-            return callback(`Error spawning ${atomCommand}: ${code.message}`);
+            return callback(`Error spawning ${atomiumCommand}: ${code.message}`);
           } else {
             return callback('Tests failed');
           }

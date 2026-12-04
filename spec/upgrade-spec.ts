@@ -21,14 +21,14 @@ const apmRun = function(args, callback) {
 };
 
 describe("apm upgrade", function() {
-  let [atomApp, atomHome, packagesDir, server] = Array.from([]);
+  let [atomiumApp, atomiumHome, packagesDir, server] = Array.from([]);
 
   beforeEach(function() {
     spyOnToken();
     silenceOutput();
 
-    atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
 
     const app = express();
     app.get('/packages/test-module', (request, response) => response.sendFile(path.join(__dirname, 'fixtures', 'upgrade-test-module.json')));
@@ -38,16 +38,16 @@ describe("apm upgrade", function() {
 
     let live = false;
     server.listen(3000, '127.0.0.1', function() {
-      atomHome = temp.mkdirSync('apm-home-dir-');
-      atomApp = temp.mkdirSync('apm-app-dir-');
-      packagesDir = path.join(atomHome, 'packages');
-      process.env.ATOM_HOME = atomHome;
-      process.env.ATOM_ELECTRON_URL = "http://localhost:3000/node";
-      process.env.ATOM_PACKAGES_URL = "http://localhost:3000/packages";
-      process.env.ATOM_ELECTRON_VERSION = 'v10.20.1';
-      process.env.ATOM_RESOURCE_PATH = atomApp;
+      atomiumHome = temp.mkdirSync('apm-home-dir-');
+      atomiumApp = temp.mkdirSync('apm-app-dir-');
+      packagesDir = path.join(atomiumHome, 'packages');
+      process.env.ATOMIUM_HOME = atomiumHome;
+      process.env.ATOMIUM_ELECTRON_URL = "http://localhost:3000/node";
+      process.env.ATOMIUM_PACKAGES_URL = "http://localhost:3000/packages";
+      process.env.ATOMIUM_ELECTRON_VERSION = 'v10.20.1';
+      process.env.ATOMIUM_RESOURCE_PATH = atomiumApp;
 
-      fs.writeFileSync(path.join(atomApp, 'package.json'), JSON.stringify({version: '0.10.0'}));
+      fs.writeFileSync(path.join(atomiumApp, 'package.json'), JSON.stringify({version: '0.10.0'}));
       return live = true;
     });
     return waitsFor(() => live);
@@ -73,7 +73,7 @@ describe("apm upgrade", function() {
     });
   });
 
-  it("does not display updates for packages whose engine does not satisfy the installed Atom version", function() {
+  it("does not display updates for packages whose engine does not satisfy the installed Atomium version", function() {
     fs.writeFileSync(path.join(packagesDir, 'test-module', 'package.json'), JSON.stringify({name: 'test-module', version: '0.3.0', repository: 'https://github.com/a/b'}));
 
     const callback = jasmine.createSpy('callback');
@@ -87,7 +87,7 @@ describe("apm upgrade", function() {
     });
   });
 
-  it("displays the latest update that satisfies the installed Atom version", function() {
+  it("displays the latest update that satisfies the installed Atomium version", function() {
     fs.writeFileSync(path.join(packagesDir, 'multi-module', 'package.json'), JSON.stringify({name: 'multi-module', version: '0.1.0', repository: 'https://github.com/a/b'}));
 
     const callback = jasmine.createSpy('callback');
@@ -160,8 +160,8 @@ describe("apm upgrade", function() {
     });
   });
 
-  it("logs an error when the installed location of Atom cannot be found", function() {
-    process.env.ATOM_RESOURCE_PATH = '/tmp/atom/is/not/installed/here';
+  it("logs an error when the installed location of Atomium cannot be found", function() {
+    process.env.ATOMIUM_RESOURCE_PATH = '/tmp/atomium/is/not/installed/here';
     const callback = jasmine.createSpy('callback');
     apm.run(['upgrade', '--list', '--no-color'], callback);
 
@@ -169,12 +169,12 @@ describe("apm upgrade", function() {
 
     return runs(function() {
       expect(console.error).toHaveBeenCalled();
-      return expect(console.error.argsForCall[0][0]).toContain('Could not determine current Atom version installed');
+      return expect(console.error.argsForCall[0][0]).toContain('Could not determine current Atomium version installed');
     });
   });
 
   it("ignores the commit SHA suffix in the version", function() {
-    fs.writeFileSync(path.join(atomApp, 'package.json'), JSON.stringify({version: '0.10.0-deadbeef'}));
+    fs.writeFileSync(path.join(atomiumApp, 'package.json'), JSON.stringify({version: '0.10.0-deadbeef'}));
     fs.writeFileSync(path.join(packagesDir, 'multi-module', 'package.json'), JSON.stringify({name: 'multi-module', version: '0.1.0', repository: 'https://github.com/a/b'}));
 
     const callback = jasmine.createSpy('callback');
@@ -192,15 +192,15 @@ describe("apm upgrade", function() {
     let [pkgJsonPath] = Array.from([]);
 
     beforeEach(function() {
-      delete process.env.ATOM_ELECTRON_URL;
-      delete process.env.ATOM_PACKAGES_URL;
-      process.env.ATOM_ELECTRON_VERSION = "0.22.0";
+      delete process.env.ATOMIUM_ELECTRON_URL;
+      delete process.env.ATOMIUM_PACKAGES_URL;
+      process.env.ATOMIUM_ELECTRON_VERSION = "0.22.0";
 
       const gitRepo = path.join(__dirname, "fixtures", "test-git-repo.git");
       const cloneUrl = `file://${gitRepo}`;
 
       return apmRun(["install", cloneUrl], function() {
-        pkgJsonPath = path.join(process.env.ATOM_HOME, 'packages', 'test-git-repo', 'package.json');
+        pkgJsonPath = path.join(process.env.ATOMIUM_HOME, 'packages', 'test-git-repo', 'package.json');
         const json = JSON.parse(fs.readFileSync(pkgJsonPath), 'utf8');
         json.apmInstallSource.sha = 'abcdef1234567890';
         return fs.writeFileSync(pkgJsonPath, JSON.stringify(json));

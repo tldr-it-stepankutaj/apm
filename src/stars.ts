@@ -34,7 +34,7 @@ Usage: apm stars
        apm stars --user thedaniel
        apm stars --themes
 
-List or install starred Atom packages and themes.\
+List or install starred Atomium packages and themes.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
@@ -44,15 +44,15 @@ List or install starred Atom packages and themes.\
       return options.boolean('json').describe('json', 'Output packages as a JSON array');
     }
 
-    getStarredPackages(user, atomVersion, callback) {
+    getStarredPackages(user, atomiumVersion, callback) {
       const requestSettings = {json: true};
-      if (atomVersion) { requestSettings.qs = {engine: atomVersion}; }
+      if (atomiumVersion) { requestSettings.qs = {engine: atomiumVersion}; }
 
       if (user) {
-        requestSettings.url = `${config.getAtomApiUrl()}/users/${user}/stars`;
+        requestSettings.url = `${config.getAtomiumApiUrl()}/users/${user}/stars`;
         return this.requestStarredPackages(requestSettings, callback);
       } else {
-        requestSettings.url = `${config.getAtomApiUrl()}/stars`;
+        requestSettings.url = `${config.getAtomiumApiUrl()}/stars`;
         return Login.getTokenOrLogin((error, token) => {
           if (error != null) { return callback(error); }
 
@@ -110,7 +110,7 @@ List or install starred Atom packages and themes.\
       });
 
       console.log();
-      console.log(`Use \`apm stars --install\` to install them all or visit ${'http://atom.io/packages'.underline} to read more about them.`);
+      console.log(`Use \`apm stars --install\` to install them all or visit ${'http://atomium.app/packages'.underline} to read more about them.`);
       console.log();
       return callback();
     }

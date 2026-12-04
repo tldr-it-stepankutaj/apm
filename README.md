@@ -1,24 +1,24 @@
-##### Atom and all repositories under Atom will be archived on December 15, 2022. Learn more in our [official announcement](https://github.blog/2022-06-08-sunsetting-atom/)
- # apm - Atom Package Manager
+##### Atomium and all repositories under Atomium will be archived on December 15, 2022. Learn more in our [official announcement](https://github.blog/2022-06-08-sunsetting-atom/)
+ # apm - Atomium Package Manager
 
 ![Build Status](https://github.com/atom-ide-community/apm/workflows/CI/badge.svg)
-[![Dependency Status](https://david-dm.org/atom/apm.svg)](https://david-dm.org/atom/apm)
+[![Dependency Status](https://david-dm.org/atomium/apm.svg)](https://david-dm.org/atomium/apm)
 
-Discover and install Atom packages powered by [atom.io](https://atom.io)
+Discover and install Atomium packages powered by [atomium.app](https://atomium.app)
 
-You can configure apm by using the `apm config` command line option (recommended) or by manually editing the `~/.atom/.apmrc` file as per the [npm config](https://docs.npmjs.com/misc/config).
+You can configure apm by using the `apm config` command line option (recommended) or by manually editing the `~/.atomium/.apmrc` file as per the [npm config](https://docs.npmjs.com/misc/config).
 
 ## Relation to npm
 
-apm bundles [npm](https://github.com/npm/npm) with it and spawns `npm` processes to install Atom packages. The major difference is that `apm` sets multiple command line arguments to `npm` to ensure that native modules are built against Chromium's v8 headers instead of node's v8 headers.
+apm bundles [npm](https://github.com/npm/npm) with it and spawns `npm` processes to install Atomium packages. The major difference is that `apm` sets multiple command line arguments to `npm` to ensure that native modules are built against Chromium's v8 headers instead of node's v8 headers.
 
-The other major difference is that Atom packages are installed to `~/.atom/packages` instead of a local `node_modules` folder and Atom packages are published to and installed from GitHub repositories instead of [npmjs.com](https://www.npmjs.com/)
+The other major difference is that Atomium packages are installed to `~/.atomium/packages` instead of a local `node_modules` folder and Atomium packages are published to and installed from GitHub repositories instead of [npmjs.com](https://www.npmjs.com/)
 
-Therefore you can think of `apm` as a simple `npm` wrapper that builds on top of the many strengths of `npm` but is customized and optimized to be used for Atom packages.
+Therefore you can think of `apm` as a simple `npm` wrapper that builds on top of the many strengths of `npm` but is customized and optimized to be used for Atomium packages.
 
 ## Installing
 
-`apm` is bundled and installed automatically with Atom. You can run the _Atom > Install Shell Commands_ menu option to install it again if you aren't able to run it from a terminal (macOS only).
+`apm` is bundled and installed automatically with Atomium. You can run the _Atomium > Install Shell Commands_ menu option to install it again if you aren't able to run it from a terminal (macOS only).
 
 ## Building
 
@@ -34,9 +34,9 @@ transpiled with esbuild. Native modules are built against Electron by `apm insta
 
 ## Configuration
 
-  * `ATOM_HOME` - data directory (default `~/.atomium`)
+  * `ATOMIUM_HOME` - data directory (default `~/.atomium`)
   * `ATOMIUM_BASE_URL` - public base URL (default `https://atomium.app`); the registry is `<base>/api`
-  * `ATOM_API_URL`, `ATOM_PACKAGES_URL`, `ATOM_ELECTRON_URL`, `ATOM_ARCH` - override individual values
+  * `ATOMIUM_API_URL`, `ATOMIUM_PACKAGES_URL`, `ATOMIUM_ELECTRON_URL`, `ATOMIUM_ARCH` - override individual values
 
 ## Using
 
@@ -45,7 +45,7 @@ learn more about a specific command.
 
 The common commands are `apm install <package_name>` to install a new package,
 `apm featured` to see all the featured packages, and `apm publish` to publish
-a package to [atom.io](https://atom.io).
+a package to [atomium.app](https://atomium.app).
 
 ## Two-factor authentication?
 

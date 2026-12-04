@@ -37,8 +37,8 @@ module.exports =
 
     constructor() {
       super();
-      this.atomDirectory = config.getAtomDirectory();
-      this.atomPackagesDirectory = path.join(this.atomDirectory, 'packages');
+      this.atomiumDirectory = config.getAtomiumDirectory();
+      this.atomiumPackagesDirectory = path.join(this.atomiumDirectory, 'packages');
     }
 
     parseOptions(argv) {
@@ -49,7 +49,7 @@ Usage: apm upgrade
        apm upgrade --list
        apm upgrade [<package_name>...]
 
-Upgrade out of date packages installed to ~/.atom/packages
+Upgrade out of date packages installed to ~/.atomium/packages
 
 This command lists the out of date packages and then prompts to install
 available updates.\
@@ -59,13 +59,13 @@ available updates.\
       options.alias('h', 'help').describe('help', 'Print this usage message');
       options.alias('l', 'list').boolean('list').describe('list', 'List but don\'t install the outdated packages');
       options.boolean('json').describe('json', 'Output outdated packages as a JSON array');
-      options.string('compatible').describe('compatible', 'Only list packages/themes compatible with this Atom version');
+      options.string('compatible').describe('compatible', 'Only list packages/themes compatible with this Atomium version');
       return options.boolean('verbose').default('verbose', false).describe('verbose', 'Show verbose debug information');
     }
 
     getInstalledPackages(options) {
       let packages = [];
-      for (var name of Array.from(fs.list(this.atomPackagesDirectory))) {
+      for (var name of Array.from(fs.list(this.atomiumPackagesDirectory))) {
         var pack;
         if (pack = this.getIntalledPackage(name)) {
           packages.push(pack);
@@ -81,7 +81,7 @@ available updates.\
     }
 
     getIntalledPackage(name) {
-      const packageDirectory = path.join(this.atomPackagesDirectory, name);
+      const packageDirectory = path.join(this.atomiumPackagesDirectory, name);
       if (fs.isSymbolicLinkSync(packageDirectory)) { return; }
       try {
         const metadata = JSON.parse(fs.readFileSync(path.join(packageDirectory, 'package.json')));
@@ -89,26 +89,26 @@ available updates.\
       } catch (error) {}
     }
 
-    loadInstalledAtomVersion(options, callback) {
+    loadInstalledAtomiumVersion(options, callback) {
       if (options.argv.compatible) {
         return process.nextTick(() => {
           const version = this.normalizeVersion(options.argv.compatible);
-          if (semver.valid(version)) { this.installedAtomVersion = version; }
+          if (semver.valid(version)) { this.installedAtomiumVersion = version; }
           return callback();
         });
       } else {
-        return this.loadInstalledAtomMetadata(callback);
+        return this.loadInstalledAtomiumMetadata(callback);
       }
     }
 
     folderIsRepo(pack) {
-      const repoGitFolderPath = path.join(this.atomPackagesDirectory, pack.name, '.git');
+      const repoGitFolderPath = path.join(this.atomiumPackagesDirectory, pack.name, '.git');
       return fs.existsSync(repoGitFolderPath);
     }
 
     getLatestVersion(pack, callback) {
       const requestSettings = {
-        url: `${config.getAtomPackagesUrl()}/${pack.name}`,
+        url: `${config.getAtomiumPackagesUrl()}/${pack.name}`,
         json: true
       };
       return request.get(requestSettings, (error, response, body) => {
@@ -123,7 +123,7 @@ available updates.\
           return callback(`Request for package information failed: ${message}`);
         } else {
           let version;
-          const atomVersion = this.installedAtomVersion;
+          const atomiumVersion = this.installedAtomiumVersion;
           let latestVersion = pack.version;
           const object = body.versions != null ? body.versions : {};
           for (version in object) {
@@ -131,9 +131,9 @@ available updates.\
             if (!semver.valid(version)) { continue; }
             if (!metadata) { continue; }
 
-            var engine = (metadata.engines != null ? metadata.engines.atom : undefined) != null ? (metadata.engines != null ? metadata.engines.atom : undefined) : '*';
+            var engine = (metadata.engines != null ? metadata.engines.atomium : undefined) != null ? (metadata.engines != null ? metadata.engines.atomium : undefined) : '*';
             if (!semver.validRange(engine)) { continue; }
-            if (!semver.satisfies(atomVersion, engine)) { continue; }
+            if (!semver.satisfies(atomiumVersion, engine)) { continue; }
 
             if (semver.gt(version, latestVersion)) { latestVersion = version; }
           }
@@ -148,7 +148,7 @@ available updates.\
     }
 
     getLatestSha(pack, callback) {
-      const repoPath = path.join(this.atomPackagesDirectory, pack.name);
+      const repoPath = path.join(this.atomiumPackagesDirectory, pack.name);
       return config.getSetting('git', command => {
         if (command == null) { command = 'git'; }
         const args = ['fetch', 'origin', 'master'];
@@ -230,11 +230,11 @@ available updates.\
         process.env.NODE_DEBUG = 'request';
       }
 
-      return this.loadInstalledAtomVersion(options, () => {
-        if (this.installedAtomVersion) {
+      return this.loadInstalledAtomiumVersion(options, () => {
+        if (this.installedAtomiumVersion) {
           return this.upgradePackages(options, callback);
         } else {
-          return callback('Could not determine current Atom version installed');
+          return callback('Could not determine current Atomium version installed');
         }
       });
     }

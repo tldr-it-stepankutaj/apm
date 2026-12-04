@@ -32,7 +32,7 @@ module.exports =
     constructor() {
       super();
       this.userConfigPath = config.getUserConfigPath();
-      this.atomNpmPath = config.getNpmCliPath();
+      this.atomiumNpmPath = config.getNpmCliPath();
     }
 
     parseOptions(argv) {
@@ -54,7 +54,7 @@ If a tag is provided via the --tag flag, it must have the form \`vx.y.z\`.
 For example, \`apm publish -t v1.12.0\`.
 
 If a new name is provided via the --rename flag, the package.json file is
-updated with the new name and the package's name is updated on Atom.io.
+updated with the new name and the package's name is updated on Atomium.app.
 
 Run \`apm featured\` to see all the featured packages or
 \`apm view <packagename>\` to see information about your package after you
@@ -74,7 +74,7 @@ have published it.\
     versionPackage(version, callback) {
       process.stdout.write('Preparing and tagging a new version ');
       const versionArgs = ['version', version, '-m', 'Prepare v%s release'];
-      return this.fork(this.atomNpmPath, versionArgs, (code, stderr, stdout) => {
+      return this.fork(this.atomiumNpmPath, versionArgs, (code, stderr, stdout) => {
         if (stderr == null) { stderr = ''; }
         if (stdout == null) { stdout = ''; }
         if (code === 0) {
@@ -102,7 +102,7 @@ have published it.\
     }
 
     // Check for the tag being available from the GitHub API before notifying
-    // atom.io about the new version.
+    // atomium.app about the new version.
     //
     // The tag is checked for 5 times at 1 second intervals.
     //
@@ -148,7 +148,7 @@ have published it.\
         if (error != null) { return callback(error); }
 
         const requestSettings = {
-          url: `${config.getAtomPackagesUrl()}/${packageName}`,
+          url: `${config.getAtomiumPackagesUrl()}/${packageName}`,
           json: true,
           headers: {
             authorization: token
@@ -194,7 +194,7 @@ have published it.\
           }
 
           const requestSettings = {
-            url: config.getAtomPackagesUrl(),
+            url: config.getAtomiumPackagesUrl(),
             json: true,
             body: {
               repository
@@ -234,7 +234,7 @@ have published it.\
         }
 
         const requestSettings = {
-          url: `${config.getAtomPackagesUrl()}/${packageName}/versions`,
+          url: `${config.getAtomiumPackagesUrl()}/${packageName}/versions`,
           json: true,
           body: {
             tag,
@@ -290,7 +290,7 @@ have published it.\
         process.stdout.write(' \uD83D\uDC4D  \uD83D\uDCE6  \uD83C\uDF89');
       }
 
-      return process.stdout.write(`\nCheck it out at https://atom.io/packages/${pack.name}\n`);
+      return process.stdout.write(`\nCheck it out at https://atomium.app/packages/${pack.name}\n`);
     }
 
     loadMetadata() {
@@ -400,9 +400,9 @@ have published it.\
         return semverRange === 'latest';
       };
 
-      if ((pack.engines != null ? pack.engines.atom : undefined) != null) {
-        if (!semver.validRange(pack.engines.atom)) {
-          throw new Error(`The Atom engine range in the package.json file is invalid: ${pack.engines.atom}`);
+      if ((pack.engines != null ? pack.engines.atomium : undefined) != null) {
+        if (!semver.validRange(pack.engines.atomium)) {
+          throw new Error(`The Atomium engine range in the package.json file is invalid: ${pack.engines.atomium}`);
         }
       }
 

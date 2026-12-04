@@ -56,9 +56,9 @@ Disables the named package(s).\
 
       let packageNames = this.packageNamesFromArgv(options.argv);
 
-      const configFilePath = CSON.resolve(path.join(config.getAtomDirectory(), 'config'));
+      const configFilePath = CSON.resolve(path.join(config.getAtomiumDirectory(), 'config'));
       if (!configFilePath) {
-        callback("Could not find config.cson. Run Atom first?");
+        callback("Could not find config.cson. Run Atomium first?");
         return;
       }
 

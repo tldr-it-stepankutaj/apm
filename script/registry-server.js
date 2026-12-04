@@ -7,7 +7,7 @@
 // Each tarball is `npm pack` output (top folder "package/", with package.json).
 // Themes are packages whose package.json has  "theme": "ui" | "syntax".
 //
-// Use it:  ATOM_API_URL=http://localhost:3000/api apm search foo
+// Use it:  ATOMIUM_API_URL=http://localhost:3000/api apm search foo
 //
 // Remote mode (used in Kubernetes): with REGISTRY_SOURCE_URL set, the server holds no tarballs. It loads the registry
 // index (JSON array of package documents, built by atomium-packages/script/build-registry.js and published as the

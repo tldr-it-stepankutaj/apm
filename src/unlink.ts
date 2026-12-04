@@ -27,8 +27,8 @@ module.exports =
 
     constructor() {
       super();
-      this.devPackagesPath = path.join(config.getAtomDirectory(), 'dev', 'packages');
-      this.packagesPath = path.join(config.getAtomDirectory(), 'packages');
+      this.devPackagesPath = path.join(config.getAtomiumDirectory(), 'dev', 'packages');
+      this.packagesPath = path.join(config.getAtomiumDirectory(), 'packages');
     }
 
     parseOptions(argv) {
@@ -37,16 +37,16 @@ module.exports =
 
 Usage: apm unlink [<package_path>]
 
-Delete the symlink in ~/.atom/packages for the package. The package in the
+Delete the symlink in ~/.atomium/packages for the package. The package in the
 current working directory is unlinked if no path is given.
 
 Run \`apm links\` to view all the currently linked packages.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
-      options.alias('d', 'dev').boolean('dev').describe('dev', 'Unlink package from ~/.atom/dev/packages');
-      options.boolean('hard').describe('hard', 'Unlink package from ~/.atom/packages and ~/.atom/dev/packages');
-      return options.alias('a', 'all').boolean('all').describe('all', 'Unlink all packages in ~/.atom/packages and ~/.atom/dev/packages');
+      options.alias('d', 'dev').boolean('dev').describe('dev', 'Unlink package from ~/.atomium/dev/packages');
+      options.boolean('hard').describe('hard', 'Unlink package from ~/.atomium/packages and ~/.atomium/dev/packages');
+      return options.alias('a', 'all').boolean('all').describe('all', 'Unlink all packages in ~/.atomium/packages and ~/.atomium/dev/packages');
     }
 
     getDevPackagePath(packageName) { return path.join(this.devPackagesPath, packageName); }

@@ -1,5 +1,5 @@
 {
-  "atom-workspace": {
+  "atomium-workspace": {
     "ctrl-alt-o": "__package-name__:toggle"
   }
 }

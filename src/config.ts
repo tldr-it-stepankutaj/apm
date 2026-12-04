@@ -22,9 +22,9 @@ module.exports =
 
     constructor() {
       super();
-      const atomDirectory = apm.getAtomDirectory();
-      this.atomNodeDirectory = path.join(atomDirectory, '.node-gyp');
-      this.atomNpmPath = apm.getNpmCliPath();
+      const atomiumDirectory = apm.getAtomiumDirectory();
+      this.atomiumNodeDirectory = path.join(atomiumDirectory, '.node-gyp');
+      this.atomiumNpmPath = apm.getNpmCliPath();
     }
 
     parseOptions(argv) {
@@ -49,10 +49,10 @@ Usage: apm config set <key> <value>
       let configArgs = ['--globalconfig', apm.getGlobalConfigPath(), '--userconfig', apm.getUserConfigPath(), 'config'];
       configArgs = configArgs.concat(options.argv._);
 
-      const env = _.extend({}, process.env, {HOME: this.atomNodeDirectory, RUSTUP_HOME: apm.getRustupHomeDirPath()});
+      const env = _.extend({}, process.env, {HOME: this.atomiumNodeDirectory, RUSTUP_HOME: apm.getRustupHomeDirPath()});
       const configOptions = {env};
 
-      return this.fork(this.atomNpmPath, configArgs, configOptions, function(code, stderr, stdout) {
+      return this.fork(this.atomiumNpmPath, configArgs, configOptions, function(code, stderr, stdout) {
         if (stderr == null) { stderr = ''; }
         if (stdout == null) { stdout = ''; }
         if (code === 0) {

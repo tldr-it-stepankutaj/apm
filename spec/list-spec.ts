@@ -27,7 +27,7 @@ const createFakePackage = function(type, metadata) {
     case "user": case "git": return "packages";
     case "dev": return path.join("dev", "packages");
   } })();
-  const targetFolder = path.join(process.env.ATOM_HOME, packagesFolder, metadata.name);
+  const targetFolder = path.join(process.env.ATOMIUM_HOME, packagesFolder, metadata.name);
   fs.makeTreeSync(targetFolder);
   return fs.writeFileSync(path.join(targetFolder, 'package.json'), JSON.stringify(metadata));
 };
@@ -37,19 +37,19 @@ const removeFakePackage = function(type, name) {
     case "user": case "git": return "packages";
     case "dev": return path.join("dev", "packages");
   } })();
-  const targetFolder = path.join(process.env.ATOM_HOME, packagesFolder, name);
+  const targetFolder = path.join(process.env.ATOMIUM_HOME, packagesFolder, name);
   return fs.removeSync(targetFolder);
 };
 
 describe('apm list', function() {
-  let [resourcePath, atomHome] = Array.from([]);
+  let [resourcePath, atomiumHome] = Array.from([]);
 
   beforeEach(function() {
     silenceOutput();
     spyOnToken();
 
     resourcePath = temp.mkdirSync('apm-resource-path-');
-    const atomPackages = {
+    const atomiumPackages = {
       'test-module': {
         metadata: {
           name: 'test-module',
@@ -57,10 +57,10 @@ describe('apm list', function() {
         }
       }
     };
-    fs.writeFileSync(path.join(resourcePath, 'package.json'), JSON.stringify({_atomPackages: atomPackages}));
-    process.env.ATOM_RESOURCE_PATH = resourcePath;
-    atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    fs.writeFileSync(path.join(resourcePath, 'package.json'), JSON.stringify({_atomiumPackages: atomiumPackages}));
+    process.env.ATOMIUM_RESOURCE_PATH = resourcePath;
+    atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
 
     createFakePackage("user", {
       name: "user-package",
@@ -83,14 +83,14 @@ describe('apm list', function() {
     }
     );
 
-    const badPackagePath = path.join(process.env.ATOM_HOME, "packages", ".bin");
+    const badPackagePath = path.join(process.env.ATOMIUM_HOME, "packages", ".bin");
     fs.makeTreeSync(badPackagePath);
     return fs.writeFileSync(path.join(badPackagePath, "file.txt"), "some fake stuff");
   });
 
   it('lists the installed packages', () => listPackages([], function() {
     const lines = console.log.argsForCall.map(arr => arr.join(' '));
-    expect(lines[0]).toMatch(/Built-in Atom Packages.*1/);
+    expect(lines[0]).toMatch(/Built-in Atomium Packages.*1/);
     expect(lines[1]).toMatch(/test-module@1\.0\.0/);
     expect(lines[3]).toMatch(/Dev Packages.*1/);
     expect(lines[4]).toMatch(/dev-package@1\.0\.0/);
@@ -103,7 +103,7 @@ describe('apm list', function() {
 
   it('lists the installed packages without versions with --no-versions', () => listPackages(['--no-versions'], function() {
     const lines = console.log.argsForCall.map(arr => arr.join(' '));
-    expect(lines[0]).toMatch(/Built-in Atom Packages.*1/);
+    expect(lines[0]).toMatch(/Built-in Atomium Packages.*1/);
     expect(lines[1]).toMatch(/test-module/);
     expect(lines[3]).toMatch(/Dev Packages.*1/);
     expect(lines[4]).toMatch(/dev-package/);
@@ -116,10 +116,10 @@ describe('apm list', function() {
 
   describe('enabling and disabling packages', function() {
     beforeEach(function() {
-      const packagesPath = path.join(atomHome, 'packages');
+      const packagesPath = path.join(atomiumHome, 'packages');
       fs.makeTreeSync(packagesPath);
       wrench.copyDirSyncRecursive(path.join(__dirname, 'fixtures', 'test-module'), path.join(packagesPath, 'test-module'));
-      const configPath = path.join(atomHome, 'config.cson');
+      const configPath = path.join(atomiumHome, 'config.cson');
       return CSON.writeFileSync(configPath, { '*': {
         core: {disabledPackages: ["test-module"]}
       }
@@ -185,7 +185,7 @@ describe('apm list', function() {
       removeFakePackage('user', 'user-package');
       return listPackages([], function() {
         const lines = console.log.argsForCall.map(arr => arr.join(' '));
-        expect(lines[0]).toMatch(/Built-in Atom Packages.*1/);
+        expect(lines[0]).toMatch(/Built-in Atomium Packages.*1/);
         expect(lines[1]).toMatch(/test-module@1\.0\.0/);
         expect(lines[3]).toMatch(/Dev Packages.*1/);
         expect(lines[4]).toMatch(/dev-package@1\.0\.0/);

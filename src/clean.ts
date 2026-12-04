@@ -27,7 +27,7 @@ module.exports =
 
     constructor() {
       super();
-      this.atomNpmPath = config.getNpmCliPath();
+      this.atomiumNpmPath = config.getNpmCliPath();
     }
 
     parseOptions(argv) {
@@ -45,7 +45,7 @@ as a dependency in the package.json file.\
 
     run(options) {
       process.stdout.write("Removing extraneous modules ");
-      return this.fork(this.atomNpmPath, ['prune'], (...args) => {
+      return this.fork(this.atomiumNpmPath, ['prune'], (...args) => {
         return this.logCommandResults(options.callback, ...Array.from(args));
       });
     }

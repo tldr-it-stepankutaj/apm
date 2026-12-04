@@ -1,6 +1,6 @@
-# See https://atom.io/docs/latest/hacking-atom-package-word-count#menus for more details
+# See https://atomium.app/docs/latest/hacking-atomium-package-word-count#menus for more details
 'context-menu':
-  'atom-text-editor': [
+  'atomium-text-editor': [
     {
       'label': 'Toggle __package-name__'
       'command': '__package-name__:toggle'

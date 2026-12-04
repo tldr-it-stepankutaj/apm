@@ -35,7 +35,7 @@ module.exports =
 Usage: apm unpublish [<package_name>]
        apm unpublish <package_name>@<package_version>
 
-Remove a published package or package version from the atom.io registry.
+Remove a published package or package version from the atomium.app registry.
 
 The package in the current working directory will be used if no package
 name is specified.\
@@ -59,7 +59,7 @@ name is specified.\
         }
 
         const options = {
-          uri: `${config.getAtomPackagesUrl()}/${packageName}`,
+          uri: `${config.getAtomiumPackagesUrl()}/${packageName}`,
           headers: {
             authorization: token
           },

@@ -1,6 +1,6 @@
 {
   "context-menu": {
-    "atom-text-editor": [
+    "atomium-text-editor": [
       {
         "label": "Toggle __package-name__",
         "command": "__package-name__:toggle"

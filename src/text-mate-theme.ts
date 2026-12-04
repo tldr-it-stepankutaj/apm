@@ -88,7 +88,7 @@ The theme being converted must contain a settings array with all of the followin
 
   buildGlobalSettingsRulesets(settings) {
     this.rulesets.push({
-      selector: 'atom-text-editor',
+      selector: 'atomium-text-editor',
       properties: {
         'background-color': '@syntax-background-color',
         'color': '@syntax-text-color'
@@ -96,7 +96,7 @@ The theme being converted must contain a settings array with all of the followin
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor .gutter',
+      selector: 'atomium-text-editor .gutter',
       properties: {
         'background-color': '@syntax-gutter-background-color',
         'color': '@syntax-gutter-text-color'
@@ -104,7 +104,7 @@ The theme being converted must contain a settings array with all of the followin
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor .gutter .line-number.cursor-line',
+      selector: 'atomium-text-editor .gutter .line-number.cursor-line',
       properties: {
         'background-color': '@syntax-gutter-background-color-selected',
         'color': '@syntax-gutter-text-color-selected'
@@ -112,50 +112,50 @@ The theme being converted must contain a settings array with all of the followin
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor .gutter .line-number.cursor-line-no-selection',
+      selector: 'atomium-text-editor .gutter .line-number.cursor-line-no-selection',
       properties: {
         'color': '@syntax-gutter-text-color-selected'
       }
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor .wrap-guide',
+      selector: 'atomium-text-editor .wrap-guide',
       properties: {
         'color': '@syntax-wrap-guide-color'
       }
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor .indent-guide',
+      selector: 'atomium-text-editor .indent-guide',
       properties: {
         'color': '@syntax-indent-guide-color'
       }
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor .invisible-character',
+      selector: 'atomium-text-editor .invisible-character',
       properties: {
         'color': '@syntax-invisible-character-color'
       }
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor.is-focused .cursor',
+      selector: 'atomium-text-editor.is-focused .cursor',
       properties: {
         'border-color': '@syntax-cursor-color'
       }
     });
 
     this.rulesets.push({
-      selector: 'atom-text-editor.is-focused .selection .region',
+      selector: 'atomium-text-editor.is-focused .selection .region',
       properties: {
         'background-color': '@syntax-selection-color'
       }
     });
 
     return this.rulesets.push({
-      selector: `atom-text-editor.is-focused .line-number.cursor-line-no-selection, \
-atom-text-editor.is-focused .line.cursor-line`,
+      selector: `atomium-text-editor.is-focused .line-number.cursor-line-no-selection, \
+atomium-text-editor.is-focused .line.cursor-line`,
       properties: {
         'background-color': this.translateColor(settings.lineHighlight)
       }

@@ -22,7 +22,7 @@ describe('apm view', function() {
 
     let live = false;
     server.listen(3000, '127.0.0.1', function() {
-      process.env.ATOM_PACKAGES_URL = "http://localhost:3000";
+      process.env.ATOMIUM_PACKAGES_URL = "http://localhost:3000";
       return live = true;
     });
     return waitsFor(() => live);
@@ -61,7 +61,7 @@ describe('apm view', function() {
     });
   });
 
-  return describe("when a compatible Atom version is specified", () => it("displays the latest compatible version of the package", function() {
+  return describe("when a compatible Atomium version is specified", () => it("displays the latest compatible version of the package", function() {
     const callback = jasmine.createSpy('callback');
     apm.run(['view', 'wrap-guide', '--compatible', '1.5.0'], callback);
 
@@ -70,7 +70,7 @@ describe('apm view', function() {
     return runs(function() {
       expect(console.log.argsForCall[0][0]).toContain('wrap-guide');
       expect(console.log.argsForCall[1][0]).toContain('0.3.0');
-      expect(console.log.argsForCall[2][0]).toContain('https://github.com/atom2/wrap-guide');
+      expect(console.log.argsForCall[2][0]).toContain('https://github.com/atomium2/wrap-guide');
       return expect(console.log.argsForCall[3][0]).toContain('old version');
     });
   }));

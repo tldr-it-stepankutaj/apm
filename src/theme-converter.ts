@@ -12,7 +12,7 @@ const fs = require('./fs');
 const request = require('./request');
 const TextMateTheme = require('./text-mate-theme');
 
-// Convert a TextMate theme to an Atom theme
+// Convert a TextMate theme to an Atomium theme
 module.exports =
 (ThemeConverter = class ThemeConverter {
   constructor(sourcePath, destinationPath) {

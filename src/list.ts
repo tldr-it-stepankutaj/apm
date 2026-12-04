@@ -32,9 +32,9 @@ module.exports =
     constructor() {
       super();
       let configPath;
-      this.userPackagesDirectory = path.join(config.getAtomDirectory(), 'packages');
-      this.devPackagesDirectory = path.join(config.getAtomDirectory(), 'dev', 'packages');
-      if (configPath = CSON.resolve(path.join(config.getAtomDirectory(), 'config'))) {
+      this.userPackagesDirectory = path.join(config.getAtomiumDirectory(), 'packages');
+      this.devPackagesDirectory = path.join(config.getAtomiumDirectory(), 'dev', 'packages');
+      if (configPath = CSON.resolve(path.join(config.getAtomiumDirectory(), 'config'))) {
         try {
           this.disabledPackages = __guard__(__guard__(__guard__(CSON.readFileSync(configPath), x2 => x2['*']), x1 => x1.core), x => x.disabledPackages);
         } catch (error) {}
@@ -54,7 +54,7 @@ Usage: apm list
        apm list --installed --bare > my-packages.txt
        apm list --json
 
-List all the installed packages and also the packages bundled with Atom.\
+List all the installed packages and also the packages bundled with Atomium.\
 `
       );
       options.alias('b', 'bare').boolean('bare').describe('bare', 'Print packages one per line with no formatting');
@@ -177,17 +177,17 @@ List all the installed packages and also the packages bundled with Atom.\
 
     listBundledPackages(options, callback) {
       return config.getResourcePath(resourcePath => {
-        let _atomPackages;
+        let _atomiumPackages;
         let metadata;
         try {
           const metadataPath = path.join(resourcePath, 'package.json');
-          ({_atomPackages} = JSON.parse(fs.readFileSync(metadataPath)));
+          ({_atomiumPackages} = JSON.parse(fs.readFileSync(metadataPath)));
         } catch (error) {}
-        if (_atomPackages == null) { _atomPackages = {}; }
+        if (_atomiumPackages == null) { _atomiumPackages = {}; }
         let packages = ((() => {
           const result = [];
-          for (var packageName in _atomPackages) {
-            ({metadata} = _atomPackages[packageName]);
+          for (var packageName in _atomiumPackages) {
+            ({metadata} = _atomiumPackages[packageName]);
             result.push(metadata);
           }
           return result;
@@ -199,9 +199,9 @@ List all the installed packages and also the packages bundled with Atom.\
 
         if (!options.argv.bare && !options.argv.json) {
           if (options.argv.themes) {
-            console.log(`${'Built-in Atom Themes'.cyan} (${packages.length})`);
+            console.log(`${'Built-in Atomium Themes'.cyan} (${packages.length})`);
           } else {
-            console.log(`${'Built-in Atom Packages'.cyan} (${packages.length})`);
+            console.log(`${'Built-in Atomium Packages'.cyan} (${packages.length})`);
           }
         }
 

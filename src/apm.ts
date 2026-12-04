@@ -28,8 +28,8 @@ module.exports = {
     if (process.platform === 'win32') { return process.env.USERPROFILE; } else { return process.env.HOME; }
   },
 
-  getAtomDirectory() {
-    return process.env.ATOM_HOME != null ? process.env.ATOM_HOME : path.join(this.getHomeDirectory(), '.atomium');
+  getAtomiumDirectory() {
+    return process.env.ATOMIUM_HOME != null ? process.env.ATOMIUM_HOME : path.join(this.getHomeDirectory(), '.atomium');
   },
 
   getRustupHomeDirPath() {
@@ -41,12 +41,12 @@ module.exports = {
   },
 
   getCacheDirectory() {
-    return path.join(this.getAtomDirectory(), '.apm');
+    return path.join(this.getAtomiumDirectory(), '.apm');
   },
 
   getResourcePath(callback) {
-    if (process.env.ATOM_RESOURCE_PATH) {
-      return process.nextTick(() => callback(process.env.ATOM_RESOURCE_PATH));
+    if (process.env.ATOMIUM_RESOURCE_PATH) {
+      return process.nextTick(() => callback(process.env.ATOMIUM_RESOURCE_PATH));
     }
 
     if (asarPath) { // already calculated
@@ -73,23 +73,23 @@ module.exports = {
 
     switch (process.platform) {
       case 'darwin':
-        return child_process.exec('mdfind "kMDItemCFBundleIdentifier == \'com.github.atom\'"', function(error, stdout, stderr) {
+        return child_process.exec('mdfind "kMDItemCFBundleIdentifier == \'com.github.atomium\'"', function(error, stdout, stderr) {
           let appLocation;
           if (stdout == null) { stdout = ''; }
           if (!error) { [appLocation] = Array.from(stdout.split('\n')); }
-          if (!appLocation) { appLocation = '/Applications/Atom.app'; }
+          if (!appLocation) { appLocation = '/Applications/Atomium.app'; }
           asarPath = `${appLocation}/Contents/Resources/app.asar`;
           return process.nextTick(() => callback(asarPath));
         });
       case 'linux':
-        asarPath = '/usr/local/share/atom/resources/app.asar';
+        asarPath = '/usr/local/share/atomium/resources/app.asar';
         if (!fs.existsSync(asarPath)) {
-          asarPath = '/usr/share/atom/resources/app.asar';
+          asarPath = '/usr/share/atomium/resources/app.asar';
         }
         return process.nextTick(() => callback(asarPath));
       case 'win32':
         var glob = require('glob');
-        var pattern = `/Users/${process.env.USERNAME}/AppData/Local/atom/app-+([0-9]).+([0-9]).+([0-9])/resources/app.asar`;
+        var pattern = `/Users/${process.env.USERNAME}/AppData/Local/atomium/app-+([0-9]).+([0-9]).+([0-9])/resources/app.asar`;
         var asarPaths = glob.sync(pattern); // [] | a sorted array of locations with the newest version being last
         asarPath = asarPaths[asarPaths.length - 1];
         return process.nextTick(() => callback(asarPath));
@@ -99,7 +99,7 @@ module.exports = {
   },
 
   getReposDirectory() {
-    return process.env.ATOM_REPOS_HOME != null ? process.env.ATOM_REPOS_HOME : path.join(this.getHomeDirectory(), 'github');
+    return process.env.ATOMIUM_REPOS_HOME != null ? process.env.ATOMIUM_REPOS_HOME : path.join(this.getHomeDirectory(), 'github');
   },
 
   // Public base URL of the Atomium project; override with ATOMIUM_BASE_URL
@@ -110,36 +110,36 @@ module.exports = {
 
   // Electron headers used to build native modules (node-gyp --dist-url).
   getElectronUrl() {
-    return process.env.ATOM_ELECTRON_URL != null ? process.env.ATOM_ELECTRON_URL : 'https://electronjs.org/headers';
+    return process.env.ATOMIUM_ELECTRON_URL != null ? process.env.ATOMIUM_ELECTRON_URL : 'https://electronjs.org/headers';
   },
 
   // Package registry API: <base>/api (https://atomium.app/api). Layout: <url>/packages/<name>, <url>/packages/search,
   // <url>/packages/featured, <url>/themes/featured. It is script/registry-server.js running in Kubernetes, fed by the index
   // that atomium-packages/script/build-registry.js publishes; package tarballs are GitHub Release assets.
-  // Override with ATOM_API_URL (e.g. the static copy on GitHub Pages).
+  // Override with ATOMIUM_API_URL (e.g. the static copy on GitHub Pages).
   getRegistryUrl() {
     return `${this.getBaseUrl()}/api`;
   },
 
-  getAtomPackagesUrl() {
-    return process.env.ATOM_PACKAGES_URL != null ? process.env.ATOM_PACKAGES_URL : `${this.getAtomApiUrl()}/packages`;
+  getAtomiumPackagesUrl() {
+    return process.env.ATOMIUM_PACKAGES_URL != null ? process.env.ATOMIUM_PACKAGES_URL : `${this.getAtomiumApiUrl()}/packages`;
   },
 
-  getAtomApiUrl() {
-    return process.env.ATOM_API_URL != null ? process.env.ATOM_API_URL : this.getRegistryUrl();
+  getAtomiumApiUrl() {
+    return process.env.ATOMIUM_API_URL != null ? process.env.ATOMIUM_API_URL : this.getRegistryUrl();
   },
 
   getElectronArch() {
     // Atomium is built for the host architecture (arm64 on Apple Silicon).
-    return process.env.ATOM_ARCH != null ? process.env.ATOM_ARCH : process.arch;
+    return process.env.ATOMIUM_ARCH != null ? process.env.ATOMIUM_ARCH : process.arch;
   },
 
   getUserConfigPath() {
-    return path.resolve(this.getAtomDirectory(), '.apmrc');
+    return path.resolve(this.getAtomiumDirectory(), '.apmrc');
   },
 
   getGlobalConfigPath() {
-    return path.resolve(this.getAtomDirectory(), '.apm', '.apmrc');
+    return path.resolve(this.getAtomiumDirectory(), '.apm', '.apmrc');
   },
 
   isWin32() {

@@ -17,14 +17,14 @@ describe("apm develop", function() {
     silenceOutput();
     spyOnToken();
 
-    const atomHome = temp.mkdirSync('apm-home-dir-');
-    process.env.ATOM_HOME = atomHome;
+    const atomiumHome = temp.mkdirSync('apm-home-dir-');
+    process.env.ATOMIUM_HOME = atomiumHome;
 
-    const atomReposHome = temp.mkdirSync('apm-repos-home-dir-');
-    process.env.ATOM_REPOS_HOME = atomReposHome;
+    const atomiumReposHome = temp.mkdirSync('apm-repos-home-dir-');
+    process.env.ATOMIUM_REPOS_HOME = atomiumReposHome;
 
-    repoPath = path.join(atomReposHome, 'fake-package');
-    return linkedRepoPath = path.join(atomHome, 'dev', 'packages', 'fake-package');
+    repoPath = path.join(atomiumReposHome, 'fake-package');
+    return linkedRepoPath = path.join(atomiumHome, 'dev', 'packages', 'fake-package');
   });
 
   describe("when the package doesn't have a published repository url", () => it("logs an error", function() {
@@ -43,7 +43,7 @@ describe("apm develop", function() {
     });
   }));
 
-  describe("when the repository hasn't been cloned", () => it("clones the repository to ATOM_REPOS_HOME and links it to ATOM_HOME/dev/packages", function() {
+  describe("when the repository hasn't been cloned", () => it("clones the repository to ATOMIUM_REPOS_HOME and links it to ATOMIUM_HOME/dev/packages", function() {
     const Develop = require('../lib/develop');
     spyOn(Develop.prototype, "getRepositoryUrl").andCallFake(function(packageName, callback) {
       const repoUrl = path.join(__dirname, 'fixtures', 'repo.git');
@@ -67,7 +67,7 @@ describe("apm develop", function() {
     });
   }));
 
-  return describe("when the repository has already been cloned", () => it("links it to ATOM_HOME/dev/packages", function() {
+  return describe("when the repository has already been cloned", () => it("links it to ATOMIUM_HOME/dev/packages", function() {
     fs.makeTreeSync(repoPath);
     fs.writeFileSync(path.join(repoPath, "package.json"), "");
     const callback = jasmine.createSpy('callback');

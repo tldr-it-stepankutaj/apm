@@ -32,8 +32,8 @@ module.exports =
 
     constructor() {
       super();
-      this.atomDirectory = config.getAtomDirectory();
-      this.atomDevPackagesDirectory = path.join(this.atomDirectory, 'dev', 'packages');
+      this.atomiumDirectory = config.getAtomiumDirectory();
+      this.atomiumDevPackagesDirectory = path.join(this.atomiumDirectory, 'dev', 'packages');
     }
 
     parseOptions(argv) {
@@ -44,13 +44,13 @@ Usage: apm develop <package_name> [<directory>]
 
 Clone the given package's Git repository to the directory specified,
 install its dependencies, and link it for development to
-~/.atom/dev/packages/<package_name>.
+~/.atomium/dev/packages/<package_name>.
 
 If no directory is specified then the repository is cloned to
 ~/github/<package_name>. The default folder to clone packages into can
-be overridden using the ATOM_REPOS_HOME environment variable.
+be overridden using the ATOMIUM_REPOS_HOME environment variable.
 
-Once this command completes you can open a dev window from atom using
+Once this command completes you can open a dev window from atomium using
 cmd-shift-o to run the package out of the newly cloned repository.\
 `
       );
@@ -59,7 +59,7 @@ cmd-shift-o to run the package out of the newly cloned repository.\
 
     getRepositoryUrl(packageName, callback) {
       const requestSettings = {
-        url: `${config.getAtomPackagesUrl()}/${packageName}`,
+        url: `${config.getAtomiumPackagesUrl()}/${packageName}`,
         json: true
       };
       return request.get(requestSettings, function(error, response, body) {

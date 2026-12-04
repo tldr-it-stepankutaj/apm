@@ -24,7 +24,7 @@ const configureRequest = (requestOptions, callback) => loadNpm(function() {
   if (requestOptions.proxy == null) { requestOptions.proxy = npm.config.get('https-proxy') || npm.config.get('proxy') || process.env.HTTPS_PROXY || process.env.HTTP_PROXY; }
   if (requestOptions.strictSSL == null) { requestOptions.strictSSL = npm.config.get('strict-ssl'); }
 
-  const userAgent = (left = npm.config.get('user-agent')) != null ? left : `AtomApm/${require('../package.json').version}`;
+  const userAgent = (left = npm.config.get('user-agent')) != null ? left : `AtomiumApm/${require('../package.json').version}`;
   if (requestOptions.headers == null) { requestOptions.headers = {}; }
   if (requestOptions.headers['User-Agent'] == null) { requestOptions.headers['User-Agent'] = userAgent; }
   return callback();
@@ -68,7 +68,7 @@ module.exports = {
 
   getErrorMessage(response, body) {
     if ((response != null ? response.statusCode : undefined) === 503) {
-      return 'atom.io is temporarily unavailable, please try again later.';
+      return 'atomium.app is temporarily unavailable, please try again later.';
     } else {
       let left;
       return (left = (body != null ? body.message : undefined) != null ? (body != null ? body.message : undefined) : (body != null ? body.error : undefined)) != null ? left : body;

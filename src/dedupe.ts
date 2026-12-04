@@ -26,10 +26,10 @@ module.exports =
 
     constructor() {
       super();
-      this.atomDirectory = config.getAtomDirectory();
-      this.atomPackagesDirectory = path.join(this.atomDirectory, 'packages');
-      this.atomNodeDirectory = path.join(this.atomDirectory, '.node-gyp');
-      this.atomNpmPath = config.getNpmCliPath();
+      this.atomiumDirectory = config.getAtomiumDirectory();
+      this.atomiumPackagesDirectory = path.join(this.atomiumDirectory, 'packages');
+      this.atomiumNodeDirectory = path.join(this.atomiumDirectory, '.node-gyp');
+      this.atomiumNpmPath = config.getNpmCliPath();
     }
 
     parseOptions(argv) {
@@ -62,20 +62,20 @@ This command is experimental.\
 
       for (var packageName of Array.from(options.argv._)) { dedupeArgs.push(packageName); }
 
-      fs.makeTreeSync(this.atomDirectory);
+      fs.makeTreeSync(this.atomiumDirectory);
 
-      const env = _.extend({}, process.env, {HOME: this.atomNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
+      const env = _.extend({}, process.env, {HOME: this.atomiumNodeDirectory, RUSTUP_HOME: config.getRustupHomeDirPath()});
       this.addBuildEnvVars(env);
 
       const dedupeOptions = {env};
       if (options.cwd) { dedupeOptions.cwd = options.cwd; }
 
-      return this.fork(this.atomNpmPath, dedupeArgs, dedupeOptions, callback);
+      return this.fork(this.atomiumNpmPath, dedupeArgs, dedupeOptions, callback);
     }
 
-    createAtomDirectories() {
-      fs.makeTreeSync(this.atomDirectory);
-      return fs.makeTreeSync(this.atomNodeDirectory);
+    createAtomiumDirectories() {
+      fs.makeTreeSync(this.atomiumDirectory);
+      return fs.makeTreeSync(this.atomiumNodeDirectory);
     }
 
     run(options) {
@@ -83,10 +83,10 @@ This command is experimental.\
       options = this.parseOptions(options.commandArgs);
       options.cwd = cwd;
 
-      this.createAtomDirectories();
+      this.createAtomiumDirectories();
 
       const commands = [];
-      commands.push(callback => this.loadInstalledAtomMetadata(callback));
+      commands.push(callback => this.loadInstalledAtomiumMetadata(callback));
       commands.push(callback => this.dedupeModules(options, callback));
       return async.waterfall(commands, callback);
     }

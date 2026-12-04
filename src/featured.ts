@@ -32,24 +32,24 @@ Usage: apm featured
        apm featured --themes
        apm featured --compatible 0.49.0
 
-List the Atom packages and themes that are currently featured in the
-atom.io registry.\
+List the Atomium packages and themes that are currently featured in the
+atomium.app registry.\
 `
       );
       options.alias('h', 'help').describe('help', 'Print this usage message');
       options.alias('t', 'themes').boolean('themes').describe('themes', 'Only list themes');
-      options.alias('c', 'compatible').string('compatible').describe('compatible', 'Only list packages/themes compatible with this Atom version');
+      options.alias('c', 'compatible').string('compatible').describe('compatible', 'Only list packages/themes compatible with this Atomium version');
       return options.boolean('json').describe('json', 'Output featured packages as JSON array');
     }
 
-    getFeaturedPackagesByType(atomVersion, packageType, callback) {
-      if (_.isFunction(atomVersion)) { [callback, atomVersion] = Array.from([atomVersion, null]); }
+    getFeaturedPackagesByType(atomiumVersion, packageType, callback) {
+      if (_.isFunction(atomiumVersion)) { [callback, atomiumVersion] = Array.from([atomiumVersion, null]); }
 
       const requestSettings = {
-        url: `${config.getAtomApiUrl()}/${packageType}/featured`,
+        url: `${config.getAtomiumApiUrl()}/${packageType}/featured`,
         json: true
       };
-      if (atomVersion) { requestSettings.qs = {engine: atomVersion}; }
+      if (atomiumVersion) { requestSettings.qs = {engine: atomiumVersion}; }
 
       return request.get(requestSettings, function(error, response, body) {
         if (body == null) { body = []; }
@@ -67,11 +67,11 @@ atom.io registry.\
       });
     }
 
-    getAllFeaturedPackages(atomVersion, callback) {
-      return this.getFeaturedPackagesByType(atomVersion, 'packages', (error, packages) => {
+    getAllFeaturedPackages(atomiumVersion, callback) {
+      return this.getFeaturedPackagesByType(atomiumVersion, 'packages', (error, packages) => {
         if (error != null) { return callback(error); }
 
-        return this.getFeaturedPackagesByType(atomVersion, 'themes', function(error, themes) {
+        return this.getFeaturedPackagesByType(atomiumVersion, 'themes', function(error, themes) {
           if (error != null) { return callback(error); }
           return callback(null, packages.concat(themes));
         });
@@ -89,9 +89,9 @@ atom.io registry.\
           console.log(JSON.stringify(packages));
         } else {
           if (options.argv.themes) {
-            console.log(`${'Featured Atom Themes'.cyan} (${packages.length})`);
+            console.log(`${'Featured Atomium Themes'.cyan} (${packages.length})`);
           } else {
-            console.log(`${'Featured Atom Packages'.cyan} (${packages.length})`);
+            console.log(`${'Featured Atomium Packages'.cyan} (${packages.length})`);
           }
 
           tree(packages, function({name, version, description, downloads, stargazers_count}) {
@@ -102,7 +102,7 @@ atom.io registry.\
           });
 
           console.log();
-          console.log(`Use \`apm install\` to install them or visit ${'http://atom.io/packages'.underline} to read more about them.`);
+          console.log(`Use \`apm install\` to install them or visit ${'http://atomium.app/packages'.underline} to read more about them.`);
           console.log();
         }
 
