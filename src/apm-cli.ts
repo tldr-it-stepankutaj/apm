@@ -19,7 +19,10 @@ const yargs = require('yargs');
 const wordwrap = require('wordwrap');
 
 // Enable "require" scripts in asar archives
-require('asar-require');
+// Inside Electron (ELECTRON_RUN_AS_NODE) asar archives are supported natively;
+// asar-require would break reading app.asar (EISDIR) and apm could then not
+// determine the Electron version of the installed Atomium.
+if (!process.versions.electron) require('asar-require');
 
 const config = require('./apm');
 const fs = require('./fs');
