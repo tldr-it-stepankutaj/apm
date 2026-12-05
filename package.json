@@ -1,15 +1,21 @@
 {
   "name": "atom-package-manager",
   "description": "Atomium package manager",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "version": "1.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/apm.git"
+    "url": "git+https://github.com/tldr-it-stepankutaj/apm.git"
   },
   "bugs": {
-    "url": "https://github.com/atom/apm/issues"
+    "url": "https://github.com/tldr-it-stepankutaj/apm/issues"
   },
+  "homepage": "https://github.com/tldr-it-stepankutaj/apm#readme",
   "main": "./lib/apm.js",
   "bin": {
     "apm": "bin/apm"

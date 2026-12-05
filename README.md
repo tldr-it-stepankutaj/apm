@@ -1,8 +1,9 @@
 ##### This is a package of [Atomium](https://github.com/tldr-it-stepankutaj/atomium), a community fork of Atom. The original Atom repositories were archived by GitHub on December 15, 2022.
  # apm - Atomium Package Manager
 
-![Build Status](https://github.com/atom-ide-community/apm/workflows/CI/badge.svg)
-[![Dependency Status](https://david-dm.org/atomium/apm.svg)](https://david-dm.org/atomium/apm)
+[![CI](https://github.com/tldr-it-stepankutaj/apm/actions/workflows/CI.yml/badge.svg)](https://github.com/tldr-it-stepankutaj/apm/actions/workflows/CI.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![last commit](https://img.shields.io/github/last-commit/tldr-it-stepankutaj/apm?color=5B4FE9)](https://github.com/tldr-it-stepankutaj/apm/commits/main)
 
 Discover and install Atomium packages powered by [atomium.app](https://atomium.app)
 
