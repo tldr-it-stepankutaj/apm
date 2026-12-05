@@ -7,7 +7,7 @@
  */
 const path = require('path');
 const fs = require('fs-plus');
-const temp = require('temp');
+const temp = require('../lib/temp');
 const apm = require('../lib/apm-cli');
 
 describe("apm config", function() {

@@ -26,11 +26,10 @@
     "registry": "node script/registry-server.js",
     "prepare": "node script/build.js --no-spec",
     "postinstall": "node script/postinstall.js",
-    "test": "npm run typecheck && node script/build.js && jasmine-focused --captureExceptions spec"
+    "test": "npm run typecheck && node script/build.js && node script/spec.js"
   },
   "dependencies": {
-    "@atom/plist": "0.4.4",
-    "asar-require": "0.3.0",
+    "@napi-rs/keyring": "^2.1.2",
     "async": "^3.2.0",
     "colors": "~1.4.0",
     "first-mate": "^7.4.3",
@@ -39,33 +38,35 @@
     "glob": "^15.0.0",
     "hosted-git-info": "^10.1.1",
     "ini": "^7.0.0",
-    "keytar": "^7.9.0",
-    "mv": "2.1.1",
-    "ncp": "~2.0.0",
     "npm": "^12.2.3",
     "oniguruma": "npm:@tldr-it-stepankutaj/atomium-oniguruma@1.0.0",
     "open": "^11.0.4",
+    "plist": "^5.1.2",
     "read": "^6.0.0",
-    "request": "^2.88.2",
     "season": "^6.0.2",
     "semver": "^7.3.4",
     "tar": "^8.1.2",
-    "temp": "^0.9.4",
     "underscore-plus": "1.x",
+    "undici": "^8.14.1",
     "wordwrap": "1.0.0",
-    "wrench": "~1.5.1",
     "yargs": "^18.2.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "express": "^5.3.0",
-    "jasmine-focused": ">=1.0.7 <2.0",
     "typescript": "^7.0.2"
   },
   "overrides": {
     "oniguruma": "$oniguruma",
     "git-utils": "$git-utils",
-    "keytar": "$keytar"
+    "rimraf": "^6.1.0",
+    "coffee-script": "npm:coffeescript@1.12.7"
+  },
+  "allowScripts": {
+    "es5-ext": false,
+    "esbuild": true,
+    "@tldr-it-stepankutaj/atomium-git-utils": true,
+    "@tldr-it-stepankutaj/atomium-oniguruma": true
   }
 }

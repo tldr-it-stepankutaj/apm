@@ -6,7 +6,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const temp = require('temp');
+const temp = require('../lib/temp');
 const apm = require('../lib/apm-cli');
 
 describe('apm link/unlink', function() {

@@ -16,10 +16,10 @@ const zlib = require('zlib');
 
 const _ = require('underscore-plus');
 const CSON = require('season');
-const plist = require('@atom/plist');
+const plist = require('./plist-parser');
 const {ScopeSelector} = require('first-mate');
 const tar = require('tar');
-const temp = require('temp');
+const temp = require('./temp');
 
 const fs = require('./fs');
 const request = require('./request');
@@ -66,9 +66,10 @@ module.exports =
     const tempPath = temp.mkdirSync('atomium-bundle-');
     const requestOptions = {url: this.getDownloadUrl()};
     return request.createReadStream(requestOptions, readStream => {
+      readStream.on('error', error => callback(error));
       readStream.on('response', function({headers, statusCode}) {
         if (statusCode !== 200) {
-          return callback(`Download failed (${headers.status})`);
+          return callback(`Download failed (${statusCode})`);
         }
       });
 

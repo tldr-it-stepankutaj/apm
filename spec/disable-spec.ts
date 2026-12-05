@@ -5,9 +5,9 @@
  * Full docs: https://github.com/decaffeinate/decaffeinate/blob/main/docs/suggestions.md
  */
 const fs = require('fs-plus');
-const wrench = require('wrench');
+const wrench = {copyDirSyncRecursive: (from, to) => require("fs").cpSync(from, to, {recursive: true})};
 const path = require('path');
-const temp = require('temp');
+const temp = require('../lib/temp');
 const CSON = require('season');
 
 const apm = require('../lib/apm-cli');

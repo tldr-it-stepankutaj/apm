@@ -10,7 +10,7 @@ let Test;
 const path = require('path');
 
 const yargs = require('yargs');
-const temp = require('temp');
+const temp = require('./temp');
 
 const Command = require('./command');
 const fs = require('./fs');

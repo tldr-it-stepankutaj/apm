@@ -32,6 +32,9 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@tldr-it-stepankutaj'
 
+      - name: Install npm 12
+        run: npm install -g npm@12
+
       - name: Install dependencies
         run: npm install
         env:

@@ -8,7 +8,7 @@
  */
 const express = require('express');
 const http = require('http');
-const temp = require('temp');
+const temp = require('../lib/temp');
 const apm = require('../lib/apm-cli');
 const Unpublish = require('../lib/unpublish');
 

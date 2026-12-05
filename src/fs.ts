@@ -7,9 +7,8 @@
  */
 const _ = require('underscore-plus');
 const fs = require('fs-plus');
-const ncp = require('ncp');
 const rm = (target, callback) => require('fs').rm(target, {recursive: true, force: true}, callback);
-const wrench = require('wrench');
+const nodeFs = require('fs');
 const path = require('path');
 
 const fsAdditions = {
@@ -26,7 +25,7 @@ const fsAdditions = {
   },
 
   listRecursive(directoryPath) {
-    return wrench.readdirSyncRecursive(directoryPath);
+    return nodeFs.readdirSync(directoryPath, {recursive: true});
   },
 
   cp(sourcePath, destinationPath, callback) {
@@ -34,7 +33,9 @@ const fsAdditions = {
       if (error != null) {
         return callback(error);
       } else {
-        return ncp(sourcePath, destinationPath, callback);
+        // Pass only the error on: extra callback arguments would be forwarded by
+        // async.waterfall to the next task.
+        return nodeFs.cp(sourcePath, destinationPath, {recursive: true, verbatimSymlinks: true}, copyError => callback(copyError != null ? copyError : null));
       }
     });
   },
@@ -44,8 +45,8 @@ const fsAdditions = {
       if (error != null) {
         return callback(error);
       } else {
-        wrench.mkdirSyncRecursive(path.dirname(destinationPath), 0o755);
-        return fs.rename(sourcePath, destinationPath, callback);
+        nodeFs.mkdirSync(path.dirname(destinationPath), {recursive: true, mode: 0o755});
+        return fs.rename(sourcePath, destinationPath, renameError => callback(renameError != null ? renameError : null));
       }
     });
   }

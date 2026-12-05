@@ -18,18 +18,12 @@ const npm = require('./npm-config');
 const yargs = require('yargs');
 const wordwrap = require('wordwrap');
 
-// Enable "require" scripts in asar archives
-// Inside Electron (ELECTRON_RUN_AS_NODE) asar archives are supported natively;
-// asar-require would break reading app.asar (EISDIR) and apm could then not
-// determine the Electron version of the installed Atomium.
-if (!process.versions.electron) require('asar-require');
-
 const config = require('./apm');
 const fs = require('./fs');
 const git = require('./git');
 
 const setupTempDirectory = function() {
-  const temp = require('temp');
+  const temp = require('./temp');
   let tempDirectory = require('os').tmpdir();
   // Resolve ~ in tmp dir atom/atom#2271
   tempDirectory = path.resolve(fs.absolute(tempDirectory));

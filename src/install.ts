@@ -20,7 +20,7 @@ const CSON = require('season');
 const yargs = require('yargs');
 const Git = require('git-utils');
 const semver = require('semver');
-const temp = require('temp');
+const temp = require('./temp');
 const hostedGitInfo = require('hosted-git-info');
 
 const config = require('./apm');

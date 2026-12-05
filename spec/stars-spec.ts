@@ -9,7 +9,7 @@ const path = require('path');
 const express = require('express');
 const fs = require('fs-plus');
 const http = require('http');
-const temp = require('temp');
+const temp = require('../lib/temp');
 const apm = require('../lib/apm-cli');
 
 describe('apm stars', function() {

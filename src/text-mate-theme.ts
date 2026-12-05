@@ -10,7 +10,7 @@
  */
 let TextMateTheme;
 const _ = require('underscore-plus');
-const plist = require('@atom/plist');
+const plist = require('./plist-parser');
 const {ScopeSelector} = require('first-mate');
 
 module.exports =

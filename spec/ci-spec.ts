@@ -8,9 +8,9 @@
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
-const temp = require('temp');
+const temp = require('../lib/temp');
 const express = require('express');
-const wrench = require('wrench');
+const wrench = {copyDirSyncRecursive: (from, to) => require("fs").cpSync(from, to, {recursive: true})};
 const CSON = require('season');
 const apm = require('../lib/apm-cli');
 

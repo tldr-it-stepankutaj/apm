@@ -5,7 +5,7 @@
  * Full docs: https://github.com/decaffeinate/decaffeinate/blob/main/docs/suggestions.md
  */
 const path = require('path');
-const temp = require('temp');
+const temp = require('../lib/temp');
 const fs = require('fs');
 const apm = require('../lib/apm-cli');
 
