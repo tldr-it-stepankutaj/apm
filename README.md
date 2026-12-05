@@ -5,7 +5,7 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![last commit](https://img.shields.io/github/last-commit/tldr-it-stepankutaj/apm?color=5B4FE9)](https://github.com/tldr-it-stepankutaj/apm/commits/main)
 
-Discover and install Atomium packages powered by [atomium.app](https://atomium.app)
+`apm` discovers, installs, updates and removes packages and themes for the [Atomium](https://github.com/tldr-it-stepankutaj/atomium) editor. Packages come from a static registry (`https://api.atomium.app/api`) and are installed into `~/.atomium/packages`.
 
 You can configure apm by using the `apm config` command line option (recommended) or by manually editing the `~/.atomium/.apmrc` file as per the [npm config](https://docs.npmjs.com/misc/config).
 
@@ -13,7 +13,7 @@ You can configure apm by using the `apm config` command line option (recommended
 
 apm bundles [npm](https://github.com/npm/npm) with it and spawns `npm` processes to install Atomium packages. The major difference is that `apm` sets multiple command line arguments to `npm` to ensure that native modules are built against Chromium's v8 headers instead of node's v8 headers.
 
-The other major difference is that Atomium packages are installed to `~/.atomium/packages` instead of a local `node_modules` folder and Atomium packages are published to and installed from GitHub repositories instead of [npmjs.com](https://www.npmjs.com/)
+The other major difference is that Atomium packages are installed to `~/.atomium/packages` instead of a local `node_modules` folder and Atomium packages are installed from the registry's release tarballs instead of [npmjs.com](https://www.npmjs.com/)
 
 Therefore you can think of `apm` as a simple `npm` wrapper that builds on top of the many strengths of `npm` but is customized and optimized to be used for Atomium packages.
 
@@ -45,12 +45,9 @@ Run `apm help` to see all the supported commands and `apm help <command>` to
 learn more about a specific command.
 
 The common commands are `apm install <package_name>` to install a new package,
-`apm featured` to see all the featured packages, and `apm publish` to publish
-a package to [atomium.app](https://atomium.app).
-
-## Two-factor authentication?
-
-If you have 2fa enabled on your GitHub account, you'll need to generate a [personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) and provide that when prompted for your password.
+`apm featured` to see all the featured packages, `apm outdated` / `apm upgrade` to update installed
+and bundled packages, and `apm search <text>` to find packages. Publishing and starring are not supported
+by the static registry.
 
 ## Behind a firewall?
 
@@ -74,3 +71,11 @@ You can run `apm config get https-proxy` to verify it has been set correctly.
 ## Viewing configuration
 
 You can also run `apm config list` to see all the custom config settings.
+
+## Contributing, changelog, license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [SECURITY.md](SECURITY.md).
+Released under the [MIT license](LICENSE.md). Part of the Atomium family:
+[atomium](https://github.com/tldr-it-stepankutaj/atomium),
+[atomium-packages](https://github.com/tldr-it-stepankutaj/atomium-packages),
+[atomium-libs](https://github.com/tldr-it-stepankutaj/atomium-libs).
