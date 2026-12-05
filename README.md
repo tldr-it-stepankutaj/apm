@@ -1,4 +1,4 @@
-##### Atomium and all repositories under Atomium will be archived on December 15, 2022. Learn more in our [official announcement](https://github.blog/2022-06-08-sunsetting-atom/)
+##### This is a package of [Atomium](https://github.com/tldr-it-stepankutaj/atomium), a community fork of Atom. The original Atom repositories were archived by GitHub on December 15, 2022.
  # apm - Atomium Package Manager
 
 ![Build Status](https://github.com/atom-ide-community/apm/workflows/CI/badge.svg)
