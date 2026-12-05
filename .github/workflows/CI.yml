@@ -4,6 +4,10 @@ on:
   - pull_request
   - push
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   Test:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
@@ -24,9 +28,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node_version }}
+          # oniguruma / git-utils come from GitHub Packages (reading needs a token)
+          registry-url: https://npm.pkg.github.com
+          scope: '@tldr-it-stepankutaj'
 
       - name: Install dependencies
         run: npm install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - if: "!contains(matrix.os, 'windows')"
         name: Run tests 👩🏾‍💻
