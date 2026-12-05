@@ -239,8 +239,39 @@ available updates.\
       });
     }
 
+    // Packages bundled with the application (resourcePath/node_modules, named in
+    // `packageDependencies`). Installing a newer version into the user packages
+    // directory shadows the bundled copy, so they can be upgraded like any other.
+    getBundledPackages(resourcePath, options) {
+      const bundled = [];
+      try {
+        const {packageDependencies} = JSON.parse(fs.readFileSync(path.join(resourcePath, 'package.json')));
+        for (const name of Object.keys(packageDependencies != null ? packageDependencies : {})) {
+          if (fs.existsSync(path.join(this.atomiumPackagesDirectory, name))) { continue; }
+          try {
+            const metadata = JSON.parse(fs.readFileSync(path.join(resourcePath, 'node_modules', name, 'package.json')));
+            // installed copies carry the scoped npm name; the registry knows the folder name
+            if (metadata.version) { bundled.push(Object.assign({}, metadata, {name})); }
+          } catch (error) {}
+        }
+      } catch (error) {}
+
+      const packageNames = this.packageNamesFromArgv(options.argv);
+      if (packageNames.length > 0) {
+        return bundled.filter(({name}) => packageNames.indexOf(name) !== -1);
+      }
+      return bundled;
+    }
+
     upgradePackages(options, callback) {
-      const packages = this.getInstalledPackages(options);
+      this.getResourcePath(resourcePath => {
+        const packages = this.getInstalledPackages(options);
+        if (resourcePath) { packages.push(...this.getBundledPackages(resourcePath, options)); }
+        this.upgradeGivenPackages(packages, options, callback);
+      });
+    }
+
+    upgradeGivenPackages(packages, options, callback) {
       return this.getAvailableUpdates(packages, (error, updates) => {
         if (error != null) { return callback(error); }
 
