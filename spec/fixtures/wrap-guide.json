@@ -15,7 +15,7 @@
     "description": "Display a vertical line at the 80th character in the editor.\n\nThis packages uses the config value of `editor.preferredLineLength` when set.",
     "repository": "https://github.com/atom/wrap-guide",
     "engines": {
-      "atom": "*"
+      "atomium": "*"
     }
   },
   "versions": {
@@ -26,7 +26,7 @@
       "description": "new version",
       "repository": "https://github.com/atom/wrap-guide",
       "engines": {
-        "atom": ">=2.0"
+        "atomium": ">=2.0"
       }
     },
     "0.3.0": {
@@ -36,7 +36,7 @@
       "description": "old version",
       "repository": "https://github.com/atom2/wrap-guide",
       "engines": {
-        "atom": ">=1.0"
+        "atomium": ">=1.0"
       }
     }
   },

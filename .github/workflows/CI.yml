@@ -16,25 +16,14 @@ jobs:
           - macos-latest
           - windows-latest
         node_version:
-          - 12
-          - 14
-        node_arch:
-          - x64
-        include:
-          - os: windows-2016
-            node_version: 12
-            node_arch: x86
+          - 24
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Install Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node_version }}
-          architecture: ${{ matrix.node_arch }}
-
-      - name: Install npm
-        run: npm install -g npm
 
       - name: Install dependencies
         run: npm install
