@@ -168,3 +168,5 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 registry/
+
+package-lock.json

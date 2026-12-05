@@ -34,7 +34,7 @@
       "version": "0.3.0",
       "main": "./lib/wrap-guide-view",
       "description": "old version",
-      "repository": "https://github.com/atom2/wrap-guide",
+      "repository": "https://github.com/atomium2/wrap-guide",
       "engines": {
         "atomium": ">=1.0"
       }
