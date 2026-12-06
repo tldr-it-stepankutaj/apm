@@ -5,7 +5,7 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![last commit](https://img.shields.io/github/last-commit/tldr-it-stepankutaj/apm?color=5B4FE9)](https://github.com/tldr-it-stepankutaj/apm/commits/main)
 
-`apm` discovers, installs, updates and removes packages and themes for the [Atomium](https://github.com/tldr-it-stepankutaj/atomium) editor. Packages come from a static registry (`https://api.atomium.app/api`) and are installed into `~/.atomium/packages`.
+`apm` discovers, installs, updates and removes packages and themes for the [Atomium](https://github.com/tldr-it-stepankutaj/atomium) editor. Packages come from the read-only registry API at `https://api.atomium.app/api` (`script/registry-server.js` in this repository, fed by the `registry.json` that [atomium-packages](https://github.com/tldr-it-stepankutaj/atomium-packages) publishes) and are installed into `~/.atomium/packages`. Browse them on [atomium.app/packages](https://atomium.app/packages).
 
 You can configure apm by using the `apm config` command line option (recommended) or by manually editing the `~/.atomium/.apmrc` file as per the [npm config](https://docs.npmjs.com/misc/config).
 
@@ -46,8 +46,10 @@ learn more about a specific command.
 
 The common commands are `apm install <package_name>` to install a new package,
 `apm featured` to see all the featured packages, `apm outdated` / `apm upgrade` to update installed
-and bundled packages, and `apm search <text>` to find packages. Publishing and starring are not supported
-by the static registry.
+and bundled packages, `apm search <text>` to find packages, and `apm port [<directory>] [--dry-run]` to convert a package written for the
+original Atom editor (`engines.atom` becomes `engines.atomium`; the `atom` global, `require('atom')`, `atom://` URIs and
+elements such as `atom-text-editor` are renamed; test the package afterwards). Publishing and starring are not supported
+by the registry, so `apm login` and `apm publish` have nothing to talk to.
 
 ## Behind a firewall?
 

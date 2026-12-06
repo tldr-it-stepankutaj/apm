@@ -21,8 +21,10 @@ npm run typecheck  # tsc --noEmit
 npm test           # type check, build and run the Jasmine 1.3 specs (script/spec.js)
 ```
 
-Sources are TypeScript in `src/` (`// @ts-nocheck` while the migration is in progress); `lib/` is the committed
-build output consumed by Atomium, so run `npm run build` and commit `lib/` with your change.
+Sources are TypeScript in `src/` (`// @ts-nocheck` while the migration is in progress). `lib/` is generated and ignored by
+git: Atomium installs apm from this repository (a git dependency), and its `prepare` script runs the build. Run
+`npm run build` before you test your change. `apm/package-lock.json` in the Atomium repository pins an apm commit, so after your
+change is merged delete that file there to pick it up.
 
 ## Pull requests
 
