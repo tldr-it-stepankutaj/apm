@@ -52,6 +52,7 @@ const commandClasses = [
   require('./link'),
   require('./list'),
   require('./login'),
+  require('./port'),
   require('./publish'),
   require('./rebuild'),
   require('./rebuild-module-cache'),
