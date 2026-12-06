@@ -6,6 +6,11 @@ All notable changes to apm are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+- `apm port [<directory>] [--dry-run]` converts a package written for the original Atom editor: `engines.atom` becomes
+  `engines.atomium`, and the `atom` global, `require('atom')`, `atom://` URIs and the `atom-text-editor`,
+  `atom-workspace`, `atom-pane`, ... elements in selectors are renamed to their Atomium names.
+
 ## [1.0.1] - 2026-12-05
 
 ### Added
